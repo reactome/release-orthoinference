@@ -28,13 +28,20 @@ pipeline{
 				}
 			}
 		}
-		// This stage backs up the release current database before it is modified.
-		stage('Setup: Backup release_current'){
+		// This stage backs up the release graph database before it is modified.
+		stage('Setup: Backup release graph database'){
 			steps{
 				script{
-					withCredentials([usernamePassword(credentialsId: 'mySQLUsernamePassword', passwordVariable: 'pass', usernameVariable: 'user')]){
-						utils.takeDatabaseDumpAndGzip("${env.RELEASE_CURRENT_DB}", "orthoinference", "before", "${env.RELEASE_SERVER}")
-					}
+					utils.takeGraphDatabaseDumpAndGzip("orthoinference", "before")
+				}
+			}
+		}
+		// This stage creates the indexes orthoinference needs on the release graph database, and drops the displayName TEXT index,
+		// which slows down every commit of the run. All statements are idempotent, so the stage can be re-run safely.
+		stage('Setup: Create orthoinference indexes'){
+			steps{
+				script{
+					utils.runCypherFileOnGraphDatabase("src/main/resources/orthoinference_indexes.cypher", 600)
 				}
 			}
 		}
@@ -101,42 +108,23 @@ pipeline{
 		        }
 		    }
 		}
-		// This stage backs up the release_current database after it is modified.
-		stage('Post: Backup DB'){
+		// This stage rebuilds the indexes that 'Setup: Create orthoinference indexes' dropped for the run, such as the displayName
+		// TEXT index the curator tool's name searches use. It runs before the backup so the 'after' dump includes them.
+		stage('Post: Rebuild graph database indexes'){
 			steps{
 				script{
-					withCredentials([usernamePassword(credentialsId: 'mySQLUsernamePassword', passwordVariable: 'pass', usernameVariable: 'user')]){
-						utils.takeDatabaseDumpAndGzip("${env.RELEASE_CURRENT_DB}", "orthoinference", "after", "${env.RELEASE_SERVER}")
-					}
+					// Building the TEXT index takes a few minutes.
+					utils.runCypherFileOnGraphDatabase("src/main/resources/orthoinference_indexes_after_run.cypher", 1800)
 				}
 			}
 		}
-		// This stage generates the graph database using the graph-importer module, and replaces the current graph db with it.
-		stage('Post: Generate Graph Database'){
+		// This stage backs up the release graph database after it is modified.
+		stage('Post: Backup release graph database'){
 			steps{
 				script{
-					// Gets a copy of 'changeGraphDatabase', which Jenkins can execute as sudo. Changes permissions of file to user read/write only.
-					utils.cloneOrUpdateLocalRepo("release-jenkins-utils")
-					sh "cp -f release-jenkins-utils/scripts/changeGraphDatabase.sh ${env.JENKINS_HOME_PATH}"
-					sh "chmod 700 ${env.JENKINS_HOME_PATH}/changeGraphDatabase.sh"
-					utils.cloneOrUpdateLocalRepo("graph-importer")
-					
-					dir("graph-importer"){
-						utils.buildJarFile()
-						// This generates the graph database.
-						withCredentials([usernamePassword(credentialsId: 'mySQLUsernamePassword', passwordVariable: 'pass', usernameVariable: 'user')]){
-							sh "java -jar target/GraphImporter-jar-with-dependencies.jar --name ${env.RELEASE_CURRENT_DB} --user $user --password $pass --neo4j /tmp/graph.db"
-							sh "sudo service tomcat7 stop"
-							sh "sudo service neo4j stop"
-							// This static script adjusts permissions of the graph.db folder and moves it to /var/lib/neo4j/data/databases/.
-							sh "sudo bash ${env.JENKINS_HOME_PATH}/changeGraphDatabase.sh"
-							sh "sudo service neo4j start"
-							sh "sudo service tomcat7 start"
-							sh "rm ${env.JENKINS_HOME_PATH}/changeGraphDatabase.sh"
-						}
-					}
+					utils.takeGraphDatabaseDumpAndGzip("orthoinference", "after")
 				}
-			}			
+			}
 		}
 		// This stage runs the graph-qa script that will be emailed to Curation.
 		stage('Post: Run graph-qa'){
@@ -182,10 +170,10 @@ pipeline{
 				    def releaseVersion = utils.getReleaseVersion()
 				    def dataFiles = ["orthoinferences", "report_ortho_inference_test_reactome_${releaseVersion}*.txt"]
 					// Additional log files from post-step QA need to be pulled in
-					def logFiles = ["graph-importer/logs/*", "graph-qa/logs/*", "graph-qa/reports/*"]
+					def logFiles = ["graph-qa/logs/*", "graph-qa/reports/*"]
 					// This folder is utilized for post-step QA. Jenkins creates multiple temporary directories
 					// cloning and checking out repositories, which is why the wildcard is added.
-					def foldersToDelete = ["orthopairs", "release-jenkins-utils*", "graph-importer*", "graph-qa*"]
+					def foldersToDelete = ["orthopairs", "graph-qa*"]
 					utils.cleanUpAndArchiveBuildFiles("orthoinference", dataFiles, logFiles, foldersToDelete)
 				}
 			}
