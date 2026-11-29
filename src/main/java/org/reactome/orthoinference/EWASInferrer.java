@@ -284,12 +284,21 @@ public class EWASInferrer {
 		// With PANTHER data, the Protein IDs are exclusively UniProt
 		SimpleInstance referenceDatabaseInst = getReferenceDatabase().getReferenceDatabase(getHomologueSource(homologue));
 		infReferenceGeneProductInst.setAttribute(ReactomeJavaConstants.referenceDatabase, referenceDatabaseInst);
+		infReferenceGeneProductInst.setAttribute(ReactomeJavaConstants.species, getSpeciesInstance());
 
-		// Creates ReferenceDNASequence instance from ReferenceEntity
+		// An identical ReferenceGeneProduct already in the database is used as it is, so ReferenceDNASequences are
+		// only created for a new one; otherwise nothing would refer to them. referenceGene is not a defining
+		// attribute, so it does not take part in the match and can be set after it.
+		SimpleInstance identicalReferenceGeneProductInst =
+			instanceUtilities.findIdenticalInstance(infReferenceGeneProductInst);
+		if (identicalReferenceGeneProductInst != null) {
+			logger.info("Using existing ReferenceGeneProduct " + identicalReferenceGeneProductInst.getDbId());
+			return identicalReferenceGeneProductInst;
+		}
+
 		List<SimpleInstance> inferredReferenceDNAInstances = createReferenceDNASequences(homologueId);
 		infReferenceGeneProductInst.setAttribute(ReactomeJavaConstants.referenceGene, inferredReferenceDNAInstances);
 
-		infReferenceGeneProductInst.setAttribute(ReactomeJavaConstants.species, getSpeciesInstance());
 		String referenceGeneProductSource = getReferenceDatabase().getReferenceDatabaseSourceName(getHomologueSource(homologue));
 		infReferenceGeneProductInst.setDisplayName(referenceGeneProductSource + ":" + homologueId);
 
@@ -299,9 +308,7 @@ public class EWASInferrer {
 		}
 
 		logger.info("ReferenceGeneProduct instance created");
-		infReferenceGeneProductInst = instanceUtilities.checkForIdenticalInstances(
-			infReferenceGeneProductInst, null);
-		return infReferenceGeneProductInst;
+		return instanceUtilities.storeNewInstance(infReferenceGeneProductInst, null);
 	}
 
 	private String getHomologueSource(String homologue) {

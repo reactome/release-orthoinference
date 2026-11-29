@@ -177,17 +177,41 @@ public class InstanceUtilities {
 		if (inferredInst.getDbId() != null && inferredInst.getDbId() > 0) {
 			return inferredInst;
 		}
-		List<SimpleInstance> identicalInstances = getCuratorToolAPI().fetchIdenticalInstances(inferredInst);
-		if (!identicalInstances.isEmpty()) {
-			// The match includes subclasses -- e.g. a search for a ReferenceGeneProduct also finds a ReferenceIsoform
-			// with the same identifier -- and comes back in no particular order, as MySQLAdaptor's did. An instance of
-			// exactly the inferred instance's class is preferred, then the lowest dbId, so the choice is deterministic.
-			return identicalInstances.stream()
-				.min(Comparator.comparing((SimpleInstance identical) ->
-						!identical.getSchemaClassName().equals(inferredInst.getSchemaClassName()))
-					.thenComparing(SimpleInstance::getDbId, Comparator.nullsLast(Comparator.naturalOrder())))
-				.get();
+		SimpleInstance identicalInst = findIdenticalInstance(inferredInst);
+		if (identicalInst != null) {
+			return identicalInst;
 		}
+		return storeNewInstance(inferredInst, originalInst);
+	}
+
+	/**
+	 * Returns the stored instance identical to the inferred instance -- one whose defining attributes match -- or
+	 * null if there is none.
+	 *
+	 * @param inferredInst - the inferred instance, not stored yet.
+	 * @return the identical stored instance, or null.
+	 */
+	public SimpleInstance findIdenticalInstance(SimpleInstance inferredInst) {
+		List<SimpleInstance> identicalInstances = getCuratorToolAPI().fetchIdenticalInstances(inferredInst);
+		// The match includes subclasses -- e.g. a search for a ReferenceGeneProduct also finds a ReferenceIsoform
+		// with the same identifier -- and comes back in no particular order, as MySQLAdaptor's did. An instance of
+		// exactly the inferred instance's class is preferred, then the lowest dbId, so the choice is deterministic.
+		return identicalInstances.stream()
+			.min(Comparator.comparing((SimpleInstance identical) ->
+					!identical.getSchemaClassName().equals(inferredInst.getSchemaClassName()))
+				.thenComparing(SimpleInstance::getDbId, Comparator.nullsLast(Comparator.naturalOrder())))
+			.orElse(null);
+	}
+
+	/**
+	 * Stores an inferred instance that findIdenticalInstance found no identical instance for, giving a
+	 * PhysicalEntity its stable identifier first.
+	 *
+	 * @param inferredInst - the inferred instance, not stored yet.
+	 * @param originalInst - the instance it was inferred from, or null; used for a PhysicalEntity's stable identifier.
+	 * @return inferredInst, with the dbId the database assigned.
+	 */
+	public SimpleInstance storeNewInstance(SimpleInstance inferredInst, SimpleInstance originalInst) throws Exception {
 		if (isPhysicalEntity(inferredInst)) {
 			SimpleInstance orthoStableIdentifierInst = stableIdentifierGenerator
 				.generateOrthologousStableId(inferredInst, originalInst);

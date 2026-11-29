@@ -507,6 +507,24 @@ class ReactionInferenceScenarioTest {
 		}
 
 		@Test
+		void referenceDnaSequenceIsOnlyCreatedForANewReferenceGeneProduct() throws Exception {
+			SimpleInstance existingRgp =
+				fx.existingReferenceGeneProduct(ReactomeJavaConstants.ReferenceGeneProduct, "Q00001", targetSpecies);
+			SimpleInstance reaction = fx.reaction("PROT1 => PROT2")
+				.input(fx.ewas("PROT1", "P00001")).output(fx.ewas("PROT2", "P00002")).build();
+
+			SimpleInstance inferredReaction = infer(reaction);
+
+			assertThat(single(single(inferredReaction, ReactomeJavaConstants.input), ReactomeJavaConstants.referenceEntity)
+				.getDbId(), is(existingRgp.getDbId()));
+			// Nothing would refer to a ReferenceDNASequence created for the existing ReferenceGeneProduct.
+			assertThat(newInstancesFor(ReactomeJavaConstants.ReferenceDNASequence, "ENSTSTG00001"), is(0L));
+			// The output's ReferenceGeneProduct is new, so it gets its ReferenceDNASequence.
+			assertThat(newInstancesFor(ReactomeJavaConstants.ReferenceGeneProduct, "Q00002"), is(1L));
+			assertThat(newInstancesFor(ReactomeJavaConstants.ReferenceDNASequence, "ENSTSTG00002"), is(1L));
+		}
+
+		@Test
 		void previouslyInferredComplexIsReusedWhenItsComponentsAre() throws Exception {
 			SimpleInstance existingEwas1 = fx.existingEwas(
 				fx.existingReferenceGeneProduct(ReactomeJavaConstants.ReferenceGeneProduct, "Q00001", targetSpecies),
