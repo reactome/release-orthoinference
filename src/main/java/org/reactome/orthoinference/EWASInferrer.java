@@ -22,6 +22,8 @@ public class EWASInferrer {
 	private static Map<String, SimpleInstance> referenceGeneProductIdenticals = new HashMap<>();
 	private static Map<String, SimpleInstance> ewasIdenticals = new HashMap<>();
 	private static Map<String, SimpleInstance> residueIdenticals = new HashMap<>();
+	// The equivalent residues of each source InterChainCrosslinkedResidue, by dbId.
+	private final Map<Long, List<SimpleInstance>> equivalentResidues = new HashMap<>();
 
 	public EWASInferrer(
 		ConfigProperties configProperties,
@@ -189,14 +191,9 @@ public class EWASInferrer {
 					infModifiedResidueInst.setAttribute(
 						ReactomeJavaConstants.secondReferenceSequence, secondReferenceSequenceInstances);
 				}
-				if (modifiedResidueInst.getAttribute("equivalentTo") != null) {
-					List<SimpleInstance> equivalentToInstances = new ArrayList<>();
-					for (SimpleInstance equivalentToInst : (Collection<SimpleInstance>)
-						modifiedResidueInst.getAttribute("equivalentTo")) {
-						equivalentToInstances.add(equivalentToInst);
-					}
+				List<SimpleInstance> equivalentToInstances = getEquivalentResidues(modifiedResidueInst);
+				if (!equivalentToInstances.isEmpty()) {
 					infModifiedResidueInst.setAttribute("equivalentTo", equivalentToInstances);
-
 				}
 			}
 			// Caching based on an instance's defining attributes. This reduces the number of
@@ -230,6 +227,57 @@ public class EWASInferrer {
 		instanceUtilities.addValueStoredByInferredFrom(ewasInst, infEWASInst, ReactomeJavaConstants.inferredTo);
 		logger.info("Successfully inferred EWAS instance for " + homologue + " homologue");
 		return infEWASInst;
+	}
+
+	/**
+	 * Returns the residues equivalent to an InterChainCrosslinkedResidue: the residue at the other end of the
+	 * cross-link. In the MySQL model each of the two residues held the other in equivalentTo, and the inferred
+	 * residue copied that value. The graph model holds the link once, as an equivalentTo relationship out of one of
+	 * the two, so the residue at its far end has to be found among the residues referring to the source.
+	 *
+	 * Inferred residues that copied the link (e.g. in an earlier species' inference) also refer to the source, so
+	 * only referring residues whose reference sequence has the source residue's species are kept.
+	 *
+	 * @param residueInst - the source (human) InterChainCrosslinkedResidue.
+	 * @return the equivalent residues, the ones the source holds first, or an empty list if there are none.
+	 */
+	private List<SimpleInstance> getEquivalentResidues(SimpleInstance residueInst) throws Exception {
+		List<SimpleInstance> cached = equivalentResidues.get(residueInst.getDbId());
+		if (cached != null) {
+			return cached;
+		}
+
+		Map<Long, SimpleInstance> equivalents = new LinkedHashMap<>();
+		for (SimpleInstance equivalent : instanceUtilities.getAttributeValues(residueInst, "equivalentTo")) {
+			equivalents.put(equivalent.getDbId(), equivalent);
+		}
+		Set<Long> sourceSpeciesDbIds = getReferenceSequenceSpeciesDbIds(residueInst);
+		List<SimpleInstance> referrers = new ArrayList<>(instanceUtilities.getReferrers(residueInst, "equivalentTo"));
+		referrers.sort(Comparator.comparing(SimpleInstance::getDbId));
+		for (SimpleInstance referrer : referrers) {
+			SimpleInstance referrerInst = instanceUtilities.inflate(referrer);
+			if (referrerInst != null && !sourceSpeciesDbIds.isEmpty() &&
+				sourceSpeciesDbIds.equals(getReferenceSequenceSpeciesDbIds(referrerInst))) {
+				equivalents.putIfAbsent(referrerInst.getDbId(), referrer);
+			}
+		}
+
+		List<SimpleInstance> equivalentResidueList = new ArrayList<>(equivalents.values());
+		equivalentResidues.put(residueInst.getDbId(), equivalentResidueList);
+		return equivalentResidueList;
+	}
+
+	private Set<Long> getReferenceSequenceSpeciesDbIds(SimpleInstance residueInst) {
+		SimpleInstance referenceSequence =
+			instanceUtilities.getInflatedInstance(residueInst, ReactomeJavaConstants.referenceSequence);
+		if (referenceSequence == null) {
+			return Collections.emptySet();
+		}
+		Set<Long> speciesDbIds = new HashSet<>();
+		for (SimpleInstance species : instanceUtilities.getAttributeValues(referenceSequence, ReactomeJavaConstants.species)) {
+			speciesDbIds.add(species.getDbId());
+		}
+		return speciesDbIds;
 	}
 
 	private List<SimpleInstance> getModifiedResidues(SimpleInstance ewasInst) {

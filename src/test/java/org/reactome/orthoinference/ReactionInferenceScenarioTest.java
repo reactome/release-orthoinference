@@ -894,6 +894,32 @@ class ReactionInferenceScenarioTest {
 		}
 
 		@Test
+		void interChainCrosslinkIsLinkedToTheResidueAtTheOtherEndWhicheverHoldsTheLink() throws Exception {
+			SimpleInstance prot2Residue = fx.crosslinkedResidue(fx.referenceGeneProduct("P00002"), 335);
+			SimpleInstance prot1Residue = fx.crosslinkedResidue(fx.referenceGeneProduct("P00001"), 178, prot2Residue);
+			// A residue inferred earlier (e.g. for another species) that copied the link to PROT2's residue.
+			SimpleInstance otherSpeciesReference =
+				fx.existingReferenceGeneProduct(ReactomeJavaConstants.ReferenceGeneProduct, "Q00009", targetSpecies);
+			fx.crosslinkedResidue(otherSpeciesReference, 178, prot2Residue);
+			SimpleInstance reaction = fx.reaction("PROT1:PROT2 disulfide bond breaks")
+				.input(fx.ewas("PROT1 C178", "P00001", prot1Residue), fx.ewas("PROT2 C335", "P00002", prot2Residue))
+				.output(fx.ewas("PROT1", "P00001"), fx.ewas("PROT2", "P00002")).build();
+
+			Map<String, SimpleInstance> inferredInputs = inflated(infer(reaction), ReactomeJavaConstants.input).stream()
+				.collect(Collectors.toMap(ReactionInferenceScenarioTest.this::referenceIdentifier, input -> input));
+			SimpleInstance inferredProt1Residue =
+				single(inferredInputs.get("Q00001"), ReactomeJavaConstants.hasModifiedResidue);
+			SimpleInstance inferredProt2Residue =
+				single(inferredInputs.get("Q00002"), ReactomeJavaConstants.hasModifiedResidue);
+
+			// PROT1's residue holds the link, as before.
+			assertThat(dbIds(values(inferredProt1Residue, "equivalentTo")), contains(prot2Residue.getDbId()));
+			// PROT2's residue does not, so the link is found from PROT1's residue, which refers to it. The residue
+			// inferred earlier refers to it too, but is not a human residue.
+			assertThat(dbIds(values(inferredProt2Residue, "equivalentTo")), contains(prot1Residue.getDbId()));
+		}
+
+		@Test
 		void alternateReferenceDatabaseAddsASecondGeneReference() throws Exception {
 			wire("{\"dbname\": [\"TestBase\"], \"url\": \"https://testbase.example\", " +
 				"\"access\": \"https://testbase.example/###ID###\", \"alt_id\": \"ENSTSTG\"}");

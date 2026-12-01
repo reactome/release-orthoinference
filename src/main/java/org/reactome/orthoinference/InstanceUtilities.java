@@ -577,6 +577,16 @@ public class InstanceUtilities {
 		return attributeValues.isEmpty() ? null : curatorToolAPI.inflate(attributeValues.get(0));
 	}
 
+	// Returns the stored instance with all its attributes, e.g. for a shell, or null if it is not stored.
+	public SimpleInstance inflate(SimpleInstance instance) {
+		return curatorToolAPI.inflate(instance);
+	}
+
+	// Returns the stored instances that hold the instance in the given attribute, as shells.
+	public List<SimpleInstance> getReferrers(SimpleInstance instance, String referrerAttributeName) throws Exception {
+		return curatorToolAPI.getReferrers(instance, referrerAttributeName);
+	}
+
 	// Returns the attribute's values, inflated. A SimpleInstance holds a single value (e.g. psiMod) as itself rather
 	// than in a List, so the value cannot simply be cast to a Collection; getAttributeValues handles both.
 	public List<SimpleInstance> getInflatedInstances(SimpleInstance instance, String attribute) {

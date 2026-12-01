@@ -87,6 +87,24 @@ class HumanFixtures {
 		return store(residue);
 	}
 
+	// One end of a disulfide bond between two proteins, at a coordinate on referenceSequence. equivalentTo is the
+	// residue at the other end; as in the graph database, only one of the two residues holds the link.
+	SimpleInstance crosslinkedResidue(SimpleInstance referenceSequence, int coordinate, SimpleInstance... equivalentTo) {
+		SimpleInstance psiMod = instance("PsiMod", "L-cystine (cross-link)");
+		psiMod.setAttribute(ReactomeJavaConstants.name, list("L-cystine (cross-link)"));
+		store(psiMod);
+
+		SimpleInstance residue = instance(ReactomeJavaConstants.InterChainCrosslinkedResidue,
+			"Inter-chain Crosslink via L-cystine (cross-link) at " + coordinate);
+		residue.setAttribute(ReactomeJavaConstants.referenceSequence, referenceSequence);
+		residue.setAttribute(ReactomeJavaConstants.coordinate, coordinate);
+		residue.setAttribute(ReactomeJavaConstants.psiMod, psiMod);
+		if (equivalentTo.length > 0) {
+			residue.setAttribute("equivalentTo", list(equivalentTo));
+		}
+		return store(residue);
+	}
+
 	SimpleInstance phosphoSerine(int coordinate) {
 		SimpleInstance psiMod = instance("PsiMod", "O-phospho-L-serine");
 		psiMod.setAttribute(ReactomeJavaConstants.name, list("O-phospho-L-serine"));
