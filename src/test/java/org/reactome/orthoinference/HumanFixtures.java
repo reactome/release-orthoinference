@@ -99,6 +99,24 @@ class HumanFixtures {
 		return store(residue);
 	}
 
+	// A residue replaced by another amino acid: its psiMod is multi-valued, holding the residue lost and the one
+	// gained.
+	SimpleInstance replacedResidue(int coordinate, String... psiModNames) {
+		List<SimpleInstance> psiMods = new ArrayList<>();
+		for (String psiModName : psiModNames) {
+			SimpleInstance psiMod = instance("PsiMod", psiModName);
+			psiMod.setAttribute(ReactomeJavaConstants.name, list(psiModName));
+			store(psiMod);
+			psiMods.add(psiMod);
+		}
+
+		SimpleInstance residue = instance(ReactomeJavaConstants.ReplacedResidue,
+			String.join(" replaced with ", psiModNames) + " at " + coordinate);
+		residue.setAttribute(ReactomeJavaConstants.coordinate, coordinate);
+		residue.setAttribute(ReactomeJavaConstants.psiMod, psiMods);
+		return store(residue);
+	}
+
 	// A small molecule: no species, so it is used as it is rather than inferred.
 	SimpleInstance simpleEntity(String name) {
 		return storeWithStableId(physicalEntity(ReactomeJavaConstants.SimpleEntity, name));

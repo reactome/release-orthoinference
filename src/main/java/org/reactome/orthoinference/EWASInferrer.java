@@ -155,9 +155,15 @@ public class EWASInferrer {
 				phosFlag = false;
 			}
 
-			// psiMod is single-valued, so it is set as the instance itself rather than in a List.
+			// psiMod is multi-valued on a ReplacedResidue, so all its values are copied, and single-valued on a
+			// TranslationalModification, so the value is set as the instance itself rather than in a List.
 			if (firstPsiModInst != null) {
-				infModifiedResidueInst.setAttribute(ReactomeJavaConstants.psiMod, firstPsiModInst);
+				if (instanceUtilities.isMultiValuedAttribute(infModifiedResidueInst, ReactomeJavaConstants.psiMod)) {
+					infModifiedResidueInst.setAttribute(ReactomeJavaConstants.psiMod,
+						instanceUtilities.getInflatedInstances(modifiedResidueInst, ReactomeJavaConstants.psiMod));
+				} else {
+					infModifiedResidueInst.setAttribute(ReactomeJavaConstants.psiMod, firstPsiModInst);
+				}
 				infModifiedResidueDisplayName += " " + firstPsiModInst.getDisplayName();
 			}
 			infModifiedResidueInst.setDisplayName(modifiedResidueInst.getDisplayName());

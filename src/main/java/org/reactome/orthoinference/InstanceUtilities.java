@@ -1,6 +1,7 @@
 package org.reactome.orthoinference;
 
 import java.io.IOException;
+import java.lang.reflect.Method;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -275,6 +276,19 @@ public class InstanceUtilities {
 		Class<?> graphModelClass = instance.getGraphModelClass();
 		return graphModelClass != null &&
 			ReflectionUtils.findMethod(graphModelClass, "get" + StringUtils.capitalize(attributeName)) != null;
+	}
+
+	// An attribute is multi-valued if the graph model class for the instance's schema class has a getter for it that
+	// returns a Collection. The same attribute can differ between classes: psiMod is a List on a ReplacedResidue but
+	// a single PsiMod on a TranslationalModification.
+	public boolean isMultiValuedAttribute(SimpleInstance instance, String attributeName) {
+		Class<?> graphModelClass = instance.getGraphModelClass();
+		if (graphModelClass == null) {
+			return false;
+		}
+		Method getter =
+			ReflectionUtils.findMethod(graphModelClass, "get" + StringUtils.capitalize(attributeName));
+		return getter != null && Collection.class.isAssignableFrom(getter.getReturnType());
 	}
 
 	// True if the entity's schema class is schemaClassType or any subclass of it. The graph model classes mirror the

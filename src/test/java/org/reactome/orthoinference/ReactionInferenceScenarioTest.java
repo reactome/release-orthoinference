@@ -153,6 +153,20 @@ class ReactionInferenceScenarioTest {
 		}
 
 		@Test
+		void replacedResidueKeepsEveryPsiMod() throws Exception {
+			SimpleInstance residue = fx.replacedResidue(166, "L-leucine removal", "L-proline residue");
+			SimpleInstance reaction = fx.reaction("PROT1 L166P => PROT2")
+				.input(fx.ewas("PROT1 L166P", "P00001", residue)).output(fx.ewas("PROT2", "P00002")).build();
+
+			SimpleInstance inferredInput = single(infer(reaction), ReactomeJavaConstants.input);
+			SimpleInstance inferredResidue = single(inferredInput, ReactomeJavaConstants.hasModifiedResidue);
+
+			assertThat(inferredResidue.getSchemaClassName(), is(ReactomeJavaConstants.ReplacedResidue));
+			assertThat(dbIds(values(inferredResidue, ReactomeJavaConstants.psiMod)),
+				contains(dbIds(values(residue, ReactomeJavaConstants.psiMod)).toArray()));
+		}
+
+		@Test
 		void unmappedInputStopsInference() throws Exception {
 			SimpleInstance reaction = fx.reaction("PROT99 => PROT1")
 				.input(fx.ewas("PROT99", "P00099")).output(fx.ewas("PROT1", "P00001")).build();
