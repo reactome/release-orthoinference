@@ -46,8 +46,6 @@ public class EventsInferrer {
 	private InstanceUtilities utils;
 	private CuratorToolAPI curatorToolAPI;
 
-	private static Map<Long,SimpleInstance> manualEventToNonHumanSource = new HashMap<>();
-	private static List<SimpleInstance> manualHumanEvents = new ArrayList<>();
 	private static OrthologousPathwayDiagramGenerator orthologousPathwayDiagramGenerator;
 
 	public EventsInferrer(
@@ -153,9 +151,9 @@ public class EventsInferrer {
 		if (evidenceTypeInst != null && evidenceTypeInst.getDisplayName().contains("electronic")) {
 			getReactionInferrer().addAlreadyInferredEvents(reactionInst, prevInfInst);
 		} else {
+			// Inferred by hand: not inferred again, but placed in the inferred pathways in place of an inferred copy.
 			logger.info("Inferred RlE already exists, skipping inference");
-			manualEventToNonHumanSource.put(reactionInst.getDbId(), prevInfInst);
-			manualHumanEvents.add(reactionInst);
+			getReactionInferrer().addManuallyInferredEvent(reactionInst, prevInfInst);
 		}
 		return true;
 	}
@@ -172,7 +170,8 @@ public class EventsInferrer {
 
 	private void generatePathways() throws Exception {
 		getPathwaysInferrer().setInferredEvent(getReactionInferrer().getInferredEvent());
-		getPathwaysInferrer().inferPathways(getReactionInferrer().getInferrableHumanEvents());
+		getPathwaysInferrer().inferPathways(
+			getReactionInferrer().getInferrableHumanEvents(), getReactionInferrer().getManuallyInferredHumanEvents());
 	}
 
 //	private void generateDiagrams() {

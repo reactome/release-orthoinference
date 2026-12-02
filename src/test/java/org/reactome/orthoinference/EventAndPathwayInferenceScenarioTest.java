@@ -253,22 +253,42 @@ class EventAndPathwayInferenceScenarioTest {
 			assertThat(hasEventDbIds(inferred(ReactomeJavaConstants.Pathway, glycolysis)), contains(counterpart.getDbId()));
 		}
 
-		/**
-		 * Pins existing behaviour, as on main: a reaction already inferred by hand is neither inferred again nor
-		 * placed in the inferred pathways (EventsInferrer records it in manualHumanEvents, which nothing reads), so a
-		 * pathway holding only such reactions gets no inferred copy.
-		 */
 		@Test
-		void manuallyInferredCounterpartIsNeitherReinferredNorPlacedInPathways() throws Exception {
+		void manuallyInferredCounterpartIsPlacedInTheInferredPathwayWithoutBeingChanged() throws Exception {
 			SimpleInstance counterpart = fx.existingReaction("R1", harness.targetSpecies);
 			SimpleInstance r1 = mappedReaction("R1");
 			fx.set(r1, ReactomeJavaConstants.orthologousEvent, counterpart);
-			fx.pathway(TOP_LEVEL_PATHWAY, "Metabolism", r1);
+			SimpleInstance r2 = mappedReaction("R2");
+			fx.set(r2, ReactomeJavaConstants.precedingEvent, r1);
+			fx.set(r1, ReactomeJavaConstants.precedingEvent, r2);
+			SimpleInstance glycolysis = fx.pathway(ReactomeJavaConstants.Pathway, "Glycolysis", r1, r2);
+			fx.pathway(TOP_LEVEL_PATHWAY, "Metabolism", glycolysis);
+
+			runInference();
+
+			// Not inferred again: the only reaction created is R2's.
+			SimpleInstance inferredR2 = inferred(ReactomeJavaConstants.Reaction, r2);
+			assertThat(api.committedInstancesOfClass(ReactomeJavaConstants.Reaction), hasSize(1));
+			assertThat(hasEventDbIds(inferred(ReactomeJavaConstants.Pathway, glycolysis)),
+				contains(counterpart.getDbId(), inferredR2.getDbId()));
+			assertThat(dbIds(harness.values(inferredR2, ReactomeJavaConstants.precedingEvent)),
+				contains(counterpart.getDbId()));
+			// The curated reaction is left as it was, without the inferred R2 as its preceding event.
+			assertThat(dbIds(api.getCommits()), not(hasItem(counterpart.getDbId())));
+			assertThat(harness.reactionInferrer.getEligibleCount(), is(1));
+		}
+
+		@Test
+		void pathwayHoldingOnlyManuallyInferredReactionsIsInferred() throws Exception {
+			SimpleInstance counterpart = fx.existingReaction("R1", harness.targetSpecies);
+			SimpleInstance r1 = mappedReaction("R1");
+			fx.set(r1, ReactomeJavaConstants.inferredFrom, counterpart);
+			SimpleInstance metabolism = fx.pathway(TOP_LEVEL_PATHWAY, "Metabolism", r1);
 
 			runInference();
 
 			assertThat(api.committedInstancesOfClass(ReactomeJavaConstants.Reaction), is(empty()));
-			assertThat(api.committedInstancesOfClass(TOP_LEVEL_PATHWAY), is(empty()));
+			assertThat(hasEventDbIds(inferred(TOP_LEVEL_PATHWAY, metabolism)), contains(counterpart.getDbId()));
 		}
 
 		@Test
