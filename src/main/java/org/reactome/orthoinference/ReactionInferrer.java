@@ -35,7 +35,6 @@ public class ReactionInferrer {
 
 	private static Map<Long, SimpleInstance> inferredCatalystMap = new HashMap<>();
 	private static Map<Long, SimpleInstance> inferredEventMap = new HashMap<>();
-	private static List<SimpleInstance> manuallyInferredHumanEvents = new ArrayList<>();
 	private static Integer eligibleCount = 0;
 	private static Integer inferredCount = 0;
 	private static List<SimpleInstance> inferrableHumanEvents = new ArrayList<>();
@@ -106,20 +105,6 @@ public class ReactionInferrer {
 	public void addAlreadyInferredEvents(SimpleInstance reactionInst, SimpleInstance previouslyInferredReactionInst) {
 		inferredEventMap.put(reactionInst.getDbId(), previouslyInferredReactionInst);
 		inferrableHumanEvents.add(reactionInst);
-	}
-
-	public List<SimpleInstance> getManuallyInferredHumanEvents() {
-		return manuallyInferredHumanEvents;
-	}
-
-	/**
-	 * Records a human reaction whose counterpart in the species was curated by hand. The curated reaction stands in for
-	 * an inferred one when the pathways are inferred, but is kept apart from the inferrable events so that the
-	 * pathway inference does not change it.
-	 */
-	public void addManuallyInferredEvent(SimpleInstance reactionInst, SimpleInstance manuallyInferredReactionInst) {
-		inferredEventMap.put(reactionInst.getDbId(), manuallyInferredReactionInst);
-		manuallyInferredHumanEvents.add(reactionInst);
 	}
 
 	private boolean alreadyInferred(SimpleInstance reactionInst) {

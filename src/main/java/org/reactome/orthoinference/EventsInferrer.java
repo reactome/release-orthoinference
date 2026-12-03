@@ -129,33 +129,36 @@ public class EventsInferrer {
 
 	private boolean isAlreadyInferred(SimpleInstance reactionInst) throws Exception {
 		List<SimpleInstance> previouslyInferredInstances = new ArrayList<>();
-		previouslyInferredInstances.addAll(
-			checkIfPreviouslyInferred(reactionInst, ReactomeJavaConstants.orthologousEvent, previouslyInferredInstances));
-		previouslyInferredInstances.addAll(
-			checkIfPreviouslyInferred(reactionInst, ReactomeJavaConstants.inferredFrom, previouslyInferredInstances));
+		checkIfPreviouslyInferred(reactionInst, ReactomeJavaConstants.orthologousEvent, previouslyInferredInstances);
+		checkIfPreviouslyInferred(reactionInst, ReactomeJavaConstants.inferredFrom, previouslyInferredInstances);
 
-		if (previouslyInferredInstances.isEmpty()) {
-			return false;
+		// A counterpart curated by hand does not stop the reaction being inferred: it is left as it is, and the
+		// reaction is inferred and placed in the inferred pathways like any other. Only an electronically inferred
+		// counterpart (reused) or a disease one (skipped) counts.
+		for (SimpleInstance prevInfInst : previouslyInferredInstances) {
+			if (isDisease(prevInfInst)) {
+				logger.info("Disease reaction, skipping inference");
+				return true;
+			}
+			if (isElectronicallyInferred(prevInfInst)) {
+				getReactionInferrer().addAlreadyInferredEvents(reactionInst, prevInfInst);
+				return true;
+			}
 		}
-
-		return handlePreviouslyInferredInstance(reactionInst, previouslyInferredInstances.get(0));
+		if (!previouslyInferredInstances.isEmpty()) {
+			logger.info("RlE has a counterpart curated by hand " + previouslyInferredInstances.get(0) +
+				"; inferring it anyway");
+		}
+		return false;
 	}
 
-	private boolean handlePreviouslyInferredInstance(SimpleInstance reactionInst, SimpleInstance prevInfInst) {
-		if (prevInfInst.getAttribute(ReactomeJavaConstants.disease) != null) {
-			logger.info("Disease reaction, skipping inference");
-			return true;
-		}
+	private boolean isDisease(SimpleInstance prevInfInst) {
+		return prevInfInst.getAttribute(ReactomeJavaConstants.disease) != null;
+	}
 
+	private boolean isElectronicallyInferred(SimpleInstance prevInfInst) {
 		SimpleInstance evidenceTypeInst = (SimpleInstance) prevInfInst.getAttribute(ReactomeJavaConstants.evidenceType);
-		if (evidenceTypeInst != null && evidenceTypeInst.getDisplayName().contains("electronic")) {
-			getReactionInferrer().addAlreadyInferredEvents(reactionInst, prevInfInst);
-		} else {
-			// Inferred by hand: not inferred again, but placed in the inferred pathways in place of an inferred copy.
-			logger.info("Inferred RlE already exists, skipping inference");
-			getReactionInferrer().addManuallyInferredEvent(reactionInst, prevInfInst);
-		}
-		return true;
+		return evidenceTypeInst != null && evidenceTypeInst.getDisplayName().contains("electronic");
 	}
 
 	private void inferReactionWithErrorHandling(SimpleInstance reactionInst) {
@@ -170,8 +173,7 @@ public class EventsInferrer {
 
 	private void generatePathways() throws Exception {
 		getPathwaysInferrer().setInferredEvent(getReactionInferrer().getInferredEvent());
-		getPathwaysInferrer().inferPathways(
-			getReactionInferrer().getInferrableHumanEvents(), getReactionInferrer().getManuallyInferredHumanEvents());
+		getPathwaysInferrer().inferPathways(getReactionInferrer().getInferrableHumanEvents());
 	}
 
 //	private void generateDiagrams() {

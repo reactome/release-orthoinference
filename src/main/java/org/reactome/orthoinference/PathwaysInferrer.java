@@ -37,13 +37,7 @@ public class PathwaysInferrer {
 
 	// This class populates species pathways with the instances that have been inferred.
 	// This was copied heavily from the Perl, so my explanations are a little sparse here.
-	//
-	// Human reactions whose counterpart in the species was curated by hand are given in
-	// manuallyInferredHumanReactionLikeEvents. Their pathways are inferred and the curated reactions are added to them
-	// and linked as preceding events of the inferred events, but the curated reactions themselves are not changed: they
-	// are kept out of updatedInferrableHumanEvents, the events whose inferred counterparts are given preceding events.
-	public void inferPathways(List<SimpleInstance> inferrableHumanReactionLikeEvents,
-							  List<SimpleInstance> manuallyInferredHumanReactionLikeEvents) throws Exception {
+	public void inferPathways(List<SimpleInstance> inferrableHumanReactionLikeEvents) throws Exception {
 		//diseasePathwayInst = getDiseaseInstance();
 
 		logger.info("Beginning Pathway inference");
@@ -54,13 +48,11 @@ public class PathwaysInferrer {
 		// Pathway, but also all parent pathways up to its TopLevelPathway.
 		logger.info("Building inferred Pathway hierarchies");
 		Set<Long> seenPathwayHierarchy = new HashSet<>();
-		List<SimpleInstance> humanReactionLikeEvents = new ArrayList<>(inferrableHumanReactionLikeEvents);
-		humanReactionLikeEvents.addAll(manuallyInferredHumanReactionLikeEvents);
-		for (SimpleInstance humanReactionLikeEvent : humanReactionLikeEvents) {
-			logger.info("Building inferred pathways for RlE: " + humanReactionLikeEvent);
-			if (!seenPathwayHierarchy.contains(humanReactionLikeEvent.getDbId())) {
-				createInferredPathwayHierarchy(humanReactionLikeEvent);
-				seenPathwayHierarchy.add(humanReactionLikeEvent.getDbId());
+		for (SimpleInstance inferrableHumanReactionLikeEvent : inferrableHumanReactionLikeEvents) {
+			logger.info("Building inferred pathways for RlE: " + inferrableHumanReactionLikeEvent);
+			if (!seenPathwayHierarchy.contains(inferrableHumanReactionLikeEvent.getDbId())) {
+				createInferredPathwayHierarchy(inferrableHumanReactionLikeEvent);
+				seenPathwayHierarchy.add(inferrableHumanReactionLikeEvent.getDbId());
 			} else {
 				logger.info("Inferred pathways already exist for RlE");
 			}
