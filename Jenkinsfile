@@ -24,7 +24,7 @@ pipeline{
 					def releaseVersion = utils.getReleaseVersion()
 					sh "mkdir -p orthopairs"
 					sh "aws s3 --no-progress cp --recursive ${env.S3_RELEASE_DIRECTORY_URL}/${releaseVersion}/orthopairs/data/orthopairs/ ./orthopairs/"
-					sh "gunzip orthopairs/*"
+					sh "gunzip -f orthopairs/*"
 				}
 			}
 		}
@@ -125,12 +125,12 @@ pipeline{
 						// This generates the graph database.
 						withCredentials([usernamePassword(credentialsId: 'mySQLUsernamePassword', passwordVariable: 'pass', usernameVariable: 'user')]){
 							sh "java -jar target/GraphImporter-exec.jar --name ${env.RELEASE_CURRENT_DB} --user $user --password $pass --neo4j /tmp/graph.db"
-							sh "sudo service tomcat9 stop"
+							sh "sudo service tomcat stop"
 							sh "sudo service neo4j stop"
 							// This static script adjusts permissions of the graph.db folder and moves it to /var/lib/neo4j/data/databases/.
 							sh "sudo bash ${env.JENKINS_HOME_PATH}/changeGraphDatabase.sh"
 							sh "sudo service neo4j start"
-							sh "sudo service tomcat9 start"
+							sh "sudo service tomcat start"
 							sh "rm ${env.JENKINS_HOME_PATH}/changeGraphDatabase.sh"
 						}
 					}
