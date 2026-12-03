@@ -292,6 +292,30 @@ class HumanFixtures {
 		return api.stored(instance.getDbId());
 	}
 
+	SimpleInstance referenceDatabase(String name) {
+		SimpleInstance referenceDatabase = instance(ReactomeJavaConstants.ReferenceDatabase, name);
+		referenceDatabase.setAttribute(ReactomeJavaConstants.name, list(name));
+		return store(referenceDatabase);
+	}
+
+	SimpleInstance databaseIdentifier(SimpleInstance referenceDatabase, String identifier) {
+		SimpleInstance databaseIdentifier =
+			instance(ReactomeJavaConstants.DatabaseIdentifier, referenceDatabase.getDisplayName() + ":" + identifier);
+		databaseIdentifier.setAttribute(ReactomeJavaConstants.identifier, identifier);
+		databaseIdentifier.setAttribute(ReactomeJavaConstants.referenceDatabase, referenceDatabase);
+		return store(databaseIdentifier);
+	}
+
+	/**
+	 * A reaction already stored for the species, with a stable identifier, e.g. one electronically inferred before.
+	 */
+	SimpleInstance existingReactionWithStableId(String name, SimpleInstance species, String identifier) {
+		SimpleInstance reaction = instance(ReactomeJavaConstants.Reaction, name);
+		reaction.setAttribute(ReactomeJavaConstants.name, list(name));
+		reaction.setAttribute(ReactomeJavaConstants.species, list(species));
+		return storeWithStableId(reaction, identifier);
+	}
+
 	SimpleInstance disease(String name) {
 		SimpleInstance disease = instance(ReactomeJavaConstants.Disease, name);
 		disease.setAttribute(ReactomeJavaConstants.name, list(name));

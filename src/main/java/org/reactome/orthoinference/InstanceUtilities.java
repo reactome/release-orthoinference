@@ -35,8 +35,16 @@ public class InstanceUtilities {
 	private StableIdentifierGenerator stableIdentifierGenerator;
 	private CuratorToolAPI curatorToolAPI;
 
+	// The ReferenceDatabase a cross-reference to another Reactome event refers to.
+	static final String REACTOME_REFERENCE_DATABASE_NAME = "Reactome";
+	// The url and accessUrl given to the Reactome ReferenceDatabase when it has to be created. ###ID### is replaced by
+	// the stable identifier of the event referred to.
+	static final String REACTOME_URL = "https://reactome.org";
+	static final String REACTOME_ACCESS_URL = "https://reactome.org/content/detail/###ID###";
+
 	private SimpleInstance evidenceType;
 	private SimpleInstance summation;
+	private SimpleInstance reactomeReferenceDatabase;
 
 	private SimpleInstance speciesInst;
 	private Map<String,SimpleInstance> mockedIdenticals = new HashMap<>();
@@ -238,6 +246,65 @@ public class InstanceUtilities {
 	// Adds the source instance to the inferred instance's inferredFrom attribute and commits the inferred instance.
 	public void addInferredFromValue(SimpleInstance inferredInst, SimpleInstance sourceInst) {
 		addAttributeValueAndCommit(inferredInst, sourceInst, ReactomeJavaConstants.inferredFrom);
+	}
+
+	/**
+	 * Adds a cross-reference to the referenced event onto the instance and commits the instance: a DatabaseIdentifier
+	 * of the "Reactome" ReferenceDatabase whose identifier is the referenced event's stable identifier. The
+	 * ReferenceDatabase is created the first time if there is none. An identical DatabaseIdentifier already stored is
+	 * used rather than a new one, and nothing is committed if the instance already holds it.
+	 *
+	 * @param instance - the instance given the cross-reference, e.g. the reaction inferred for the species.
+	 * @param referencedEvent - the event it refers to, e.g. a reaction curated by hand for the species from the same
+	 * human reaction. Nothing is added if it has no stable identifier.
+	 */
+	public void addReactomeCrossReference(SimpleInstance instance, SimpleInstance referencedEvent) throws Exception {
+		SimpleInstance stableIdentifierInst =
+			(SimpleInstance) referencedEvent.getAttribute(ReactomeJavaConstants.stableIdentifier);
+		if (stableIdentifierInst == null) {
+			logger.warn(referencedEvent + " has no stable identifier -- not adding it as a cross-reference to " +
+				instance);
+			return;
+		}
+		String identifier = stableIdentifierGenerator.getIdentifier(stableIdentifierInst);
+
+		SimpleInstance databaseIdentifier = new SimpleInstance();
+		databaseIdentifier.setSchemaClassName(ReactomeJavaConstants.DatabaseIdentifier);
+		databaseIdentifier.setDefaultPersonId(getCuratorToolAPI().getPersonId());
+		databaseIdentifier.setAttribute(ReactomeJavaConstants.identifier, identifier);
+		databaseIdentifier.setAttribute(ReactomeJavaConstants.referenceDatabase, getReactomeReferenceDatabase());
+		databaseIdentifier.setDisplayName(REACTOME_REFERENCE_DATABASE_NAME + ":" + identifier);
+		databaseIdentifier = checkForIdenticalInstances(databaseIdentifier, null);
+
+		logger.info("Adding cross-reference " + databaseIdentifier + " to " + instance);
+		addAttributeValueAndCommit(instance, databaseIdentifier, ReactomeJavaConstants.crossReference);
+	}
+
+	// Looked up on the first cross-reference, and created then if there is none, so that it exists only in a
+	// database that holds such a cross-reference.
+	private SimpleInstance getReactomeReferenceDatabase() {
+		if (reactomeReferenceDatabase == null) {
+			reactomeReferenceDatabase = getCuratorToolAPI().fetchReferenceDatabase(REACTOME_REFERENCE_DATABASE_NAME);
+			if (reactomeReferenceDatabase == null) {
+				reactomeReferenceDatabase = createReactomeReferenceDatabase();
+			}
+		}
+		return reactomeReferenceDatabase;
+	}
+
+	private SimpleInstance createReactomeReferenceDatabase() {
+		logger.info("No ReferenceDatabase named " + REACTOME_REFERENCE_DATABASE_NAME + " -- creating one");
+		SimpleInstance referenceDatabase = new SimpleInstance();
+		referenceDatabase.setSchemaClassName(ReactomeJavaConstants.ReferenceDatabase);
+		referenceDatabase.setDefaultPersonId(getCuratorToolAPI().getPersonId());
+		referenceDatabase.setAttribute(ReactomeJavaConstants.name,
+			new ArrayList<>(Collections.singletonList(REACTOME_REFERENCE_DATABASE_NAME)));
+		referenceDatabase.setAttribute(ReactomeJavaConstants.url, REACTOME_URL);
+		referenceDatabase.setAttribute(ReactomeJavaConstants.accessUrl, REACTOME_ACCESS_URL);
+		referenceDatabase.setDisplayName(REACTOME_REFERENCE_DATABASE_NAME);
+		// Commit copies the dbId the database assigns back onto the instance.
+		getCuratorToolAPI().commit(referenceDatabase);
+		return referenceDatabase;
 	}
 
 	// Adds the source instance to the inferredFrom attribute of an inferred instance that is not stored yet, without

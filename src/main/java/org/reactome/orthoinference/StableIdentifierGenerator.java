@@ -101,7 +101,10 @@ public class StableIdentifierGenerator {
         return stId.toString();
     }
 
-    private String getIdentifier(SimpleInstance stableIdentifierInst) {
+    /**
+     * Returns the identifier of a StableIdentifier instance, e.g. "R-GGA-123456", inflating it first if it is a shell.
+     */
+    public String getIdentifier(SimpleInstance stableIdentifierInst) {
         // An instance holds the instances it refers to as shells -- dbId, displayName and schemaClass only -- so the
         // StableIdentifier has to be inflated before its identifier can be read.
         String sourceIdentifier = (String) stableIdentifierInst.getAttribute(ReactomeJavaConstants.identifier);

@@ -274,8 +274,135 @@ class EventAndPathwayInferenceScenarioTest {
 				contains(inferredR1.getDbId(), inferredR2.getDbId()));
 			assertThat(dbIds(harness.values(inferredR2, ReactomeJavaConstants.precedingEvent)),
 				contains(inferredR1.getDbId()));
-			// The reaction curated by hand is left as it was.
+			// The reaction curated by hand is left as it was. It has no stable identifier, so the inferred reaction
+			// is given no cross-reference to it.
 			assertThat(dbIds(api.getCommits()), not(hasItem(counterpart.getDbId())));
+			assertThat(harness.values(api.stored(inferredR1.getDbId()), ReactomeJavaConstants.crossReference),
+				is(empty()));
+		}
+
+		@Test
+		void inferredReactionIsGivenACrossReferenceToTheCounterpartCuratedByHand() throws Exception {
+			SimpleInstance reactome = fx.referenceDatabase("Reactome");
+			SimpleInstance curated = fx.existingReactionWithStableId("R1", harness.targetSpecies, "R-TST-222");
+			SimpleInstance r1 = mappedReaction("R1");
+			fx.set(r1, ReactomeJavaConstants.orthologousEvent, curated);
+			SimpleInstance metabolism = fx.pathway(TOP_LEVEL_PATHWAY, "Metabolism", r1);
+
+			runInference();
+
+			SimpleInstance inferredR1 = api.stored(inferred(ReactomeJavaConstants.Reaction, r1).getDbId());
+			List<SimpleInstance> crossReferences = harness.values(inferredR1, ReactomeJavaConstants.crossReference);
+			assertThat(crossReferences, hasSize(1));
+			SimpleInstance databaseIdentifier = api.stored(crossReferences.get(0).getDbId());
+			assertThat(databaseIdentifier.getSchemaClassName(), is(ReactomeJavaConstants.DatabaseIdentifier));
+			assertThat(databaseIdentifier.getAttribute(ReactomeJavaConstants.identifier), is("R-TST-222"));
+			assertThat(dbIds(harness.values(databaseIdentifier, ReactomeJavaConstants.referenceDatabase)),
+				contains(reactome.getDbId()));
+			assertThat(databaseIdentifier.getDisplayName(), is("Reactome:R-TST-222"));
+			// The curated reaction is not changed, and is not placed in the inferred pathway.
+			assertThat(dbIds(api.getCommits()), not(hasItem(curated.getDbId())));
+			assertThat(hasEventDbIds(inferred(TOP_LEVEL_PATHWAY, metabolism)), contains(inferredR1.getDbId()));
+		}
+
+		@Test
+		void reactomeReferenceDatabaseIsCreatedOnceWhenThereIsNone() throws Exception {
+			SimpleInstance curated1 = fx.existingReactionWithStableId("R1", harness.targetSpecies, "R-TST-221");
+			SimpleInstance curated2 = fx.existingReactionWithStableId("R2", harness.targetSpecies, "R-TST-222");
+			SimpleInstance r1 = mappedReaction("R1");
+			fx.set(r1, ReactomeJavaConstants.orthologousEvent, curated1);
+			SimpleInstance r2 = mappedReaction("R2");
+			fx.set(r2, ReactomeJavaConstants.orthologousEvent, curated2);
+			fx.pathway(TOP_LEVEL_PATHWAY, "Metabolism", r1, r2);
+
+			runInference();
+
+			// The run also creates the species' Ensembl ReferenceDatabase.
+			List<SimpleInstance> created = api.committedInstancesOfClass(ReactomeJavaConstants.ReferenceDatabase).stream()
+				.filter(referenceDatabase -> "Reactome".equals(referenceDatabase.getDisplayName()))
+				.collect(Collectors.toList());
+			assertThat(created, hasSize(1));
+			SimpleInstance reactome = api.stored(created.get(0).getDbId());
+			assertThat(reactome.getDisplayName(), is("Reactome"));
+			assertThat(reactome.getAttribute(ReactomeJavaConstants.name), is(List.of("Reactome")));
+			assertThat(reactome.getAttribute(ReactomeJavaConstants.url), is("https://reactome.org"));
+			assertThat(reactome.getAttribute(ReactomeJavaConstants.accessUrl),
+				is("https://reactome.org/content/detail/###ID###"));
+			for (SimpleInstance r : List.of(r1, r2)) {
+				SimpleInstance inferredReaction = api.stored(inferred(ReactomeJavaConstants.Reaction, r).getDbId());
+				SimpleInstance databaseIdentifier = api.stored(
+					harness.single(inferredReaction, ReactomeJavaConstants.crossReference).getDbId());
+				assertThat(dbIds(harness.values(databaseIdentifier, ReactomeJavaConstants.referenceDatabase)),
+					contains(reactome.getDbId()));
+			}
+		}
+
+		@Test
+		void reusedElectronicallyInferredReactionIsGivenACrossReferenceToTheCounterpartCuratedByHand()
+			throws Exception {
+			fx.referenceDatabase("Reactome");
+			SimpleInstance electronic = fx.setSingle(
+				fx.existingReactionWithStableId("R1", harness.targetSpecies, "R-TST-111"),
+				ReactomeJavaConstants.evidenceType, harness.utils.getEvidenceType());
+			SimpleInstance curated = fx.existingReactionWithStableId("R1", harness.targetSpecies, "R-TST-222");
+			SimpleInstance r1 = mappedReaction("R1");
+			// The curated counterpart comes first, so the electronically inferred one is found past it.
+			fx.set(r1, ReactomeJavaConstants.orthologousEvent, new java.util.ArrayList<>(List.of(curated, electronic)));
+
+			runInference();
+
+			assertThat(api.committedInstancesOfClass(ReactomeJavaConstants.Reaction), is(empty()));
+			List<SimpleInstance> crossReferences =
+				harness.values(api.stored(electronic.getDbId()), ReactomeJavaConstants.crossReference);
+			assertThat(crossReferences, hasSize(1));
+			assertThat(api.stored(crossReferences.get(0).getDbId()).getAttribute(ReactomeJavaConstants.identifier),
+				is("R-TST-222"));
+			assertThat(dbIds(api.getCommits()), not(hasItem(curated.getDbId())));
+		}
+
+		@Test
+		void crossReferenceAlreadyHeldIsNotAddedAgain() throws Exception {
+			SimpleInstance reactome = fx.referenceDatabase("Reactome");
+			SimpleInstance electronic = fx.setSingle(
+				fx.existingReactionWithStableId("R1", harness.targetSpecies, "R-TST-111"),
+				ReactomeJavaConstants.evidenceType, harness.utils.getEvidenceType());
+			electronic = fx.set(electronic, ReactomeJavaConstants.crossReference,
+				fx.databaseIdentifier(reactome, "R-TST-222"));
+			SimpleInstance curated = fx.existingReactionWithStableId("R1", harness.targetSpecies, "R-TST-222");
+			SimpleInstance r1 = mappedReaction("R1");
+			fx.set(r1, ReactomeJavaConstants.orthologousEvent, new java.util.ArrayList<>(List.of(curated, electronic)));
+
+			runInference();
+
+			assertThat(api.committedInstancesOfClass(ReactomeJavaConstants.DatabaseIdentifier), is(empty()));
+			assertThat(dbIds(api.getCommits()), not(hasItem(electronic.getDbId())));
+		}
+
+		@Test
+		void noCrossReferenceIsAddedWhenTheReactionCannotBeInferred() throws Exception {
+			fx.referenceDatabase("Reactome");
+			SimpleInstance curated = fx.existingReactionWithStableId("R1", harness.targetSpecies, "R-TST-222");
+			SimpleInstance r1 = unmappedReaction("R1");
+			fx.set(r1, ReactomeJavaConstants.orthologousEvent, curated);
+
+			runInference();
+
+			assertThat(api.committedInstancesOfClass(ReactomeJavaConstants.DatabaseIdentifier), is(empty()));
+			assertThat(api.committedInstancesOfClass(ReactomeJavaConstants.Reaction), is(empty()));
+		}
+
+		@Test
+		void noCrossReferenceIsAddedForACounterpartWithoutAStableIdentifier() throws Exception {
+			fx.referenceDatabase("Reactome");
+			SimpleInstance curated = fx.existingReaction("R1", harness.targetSpecies);
+			SimpleInstance r1 = mappedReaction("R1");
+			fx.set(r1, ReactomeJavaConstants.orthologousEvent, curated);
+
+			runInference();
+
+			SimpleInstance inferredR1 = api.stored(inferred(ReactomeJavaConstants.Reaction, r1).getDbId());
+			assertThat(harness.values(inferredR1, ReactomeJavaConstants.crossReference), is(empty()));
+			assertThat(api.committedInstancesOfClass(ReactomeJavaConstants.DatabaseIdentifier), is(empty()));
 		}
 
 		@Test

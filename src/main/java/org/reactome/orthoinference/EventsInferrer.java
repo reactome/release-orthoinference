@@ -118,24 +118,29 @@ public class EventsInferrer {
 			SimpleInstance reactionInst = entry.getValue();
 			logger.info("Attempting RlE inference: " + reactionInst);
 
-			if (isAlreadyInferred(reactionInst)) {
-				continue;
+			List<SimpleInstance> counterparts = fetchCounterparts(reactionInst);
+			if (!isAlreadyInferred(reactionInst, counterparts)) {
+				inferReactionWithErrorHandling(reactionInst);
 			}
-
-			inferReactionWithErrorHandling(reactionInst);
+			addCrossReferencesToCuratedCounterparts(reactionInst, counterparts);
 		}
 		getCuratorToolAPI().logCallStats("All " + reactionMap.size() + " RlEs processed");
 	}
 
-	private boolean isAlreadyInferred(SimpleInstance reactionInst) throws Exception {
-		List<SimpleInstance> previouslyInferredInstances = new ArrayList<>();
-		checkIfPreviouslyInferred(reactionInst, ReactomeJavaConstants.orthologousEvent, previouslyInferredInstances);
-		checkIfPreviouslyInferred(reactionInst, ReactomeJavaConstants.inferredFrom, previouslyInferredInstances);
+	// The reaction's counterparts already in the species, found through either orthologousEvent or inferredFrom.
+	private List<SimpleInstance> fetchCounterparts(SimpleInstance reactionInst) throws Exception {
+		List<SimpleInstance> counterparts = new ArrayList<>();
+		checkIfPreviouslyInferred(reactionInst, ReactomeJavaConstants.orthologousEvent, counterparts);
+		checkIfPreviouslyInferred(reactionInst, ReactomeJavaConstants.inferredFrom, counterparts);
+		return counterparts;
+	}
 
-		// A counterpart curated by hand does not stop the reaction being inferred: it is left as it is, and the
-		// reaction is inferred and placed in the inferred pathways like any other. Only an electronically inferred
-		// counterpart (reused) or a disease one (skipped) counts.
-		for (SimpleInstance prevInfInst : previouslyInferredInstances) {
+	private boolean isAlreadyInferred(SimpleInstance reactionInst, List<SimpleInstance> counterparts) {
+		// A counterpart curated by hand does not stop the reaction being inferred: the reaction is inferred and
+		// placed in the inferred pathways like any other, and the inferred reaction is given a cross-reference to the
+		// curated one (see addCrossReferencesToCuratedCounterparts). Only an electronically inferred counterpart
+		// (reused) or a disease one (skipped) counts.
+		for (SimpleInstance prevInfInst : counterparts) {
 			if (isDisease(prevInfInst)) {
 				logger.info("Disease reaction, skipping inference");
 				return true;
@@ -145,11 +150,26 @@ public class EventsInferrer {
 				return true;
 			}
 		}
-		if (!previouslyInferredInstances.isEmpty()) {
-			logger.info("RlE has a counterpart curated by hand " + previouslyInferredInstances.get(0) +
-				"; inferring it anyway");
+		if (!counterparts.isEmpty()) {
+			logger.info("RlE has a counterpart curated by hand " + counterparts.get(0) + "; inferring it anyway");
 		}
 		return false;
+	}
+
+	// Gives the reaction inferred for the species from the human reaction -- whether inferred by this run or
+	// electronically inferred before and reused -- a cross-reference to each counterpart curated by hand. The curated
+	// reactions are not changed. Nothing is added if no reaction was inferred.
+	private void addCrossReferencesToCuratedCounterparts(SimpleInstance reactionInst, List<SimpleInstance> counterparts)
+		throws Exception {
+		SimpleInstance inferredReactionInst = getReactionInferrer().getInferredEvent().get(reactionInst.getDbId());
+		if (inferredReactionInst == null) {
+			return;
+		}
+		for (SimpleInstance counterpart : counterparts) {
+			if (!isDisease(counterpart) && !isElectronicallyInferred(counterpart)) {
+				getUtils().addReactomeCrossReference(inferredReactionInst, counterpart);
+			}
+		}
 	}
 
 	private boolean isDisease(SimpleInstance prevInfInst) {
