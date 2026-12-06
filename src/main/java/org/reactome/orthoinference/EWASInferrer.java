@@ -317,7 +317,14 @@ public class EWASInferrer {
 		while ((currentLine = br.readLine()) != null)
 		{
 			String[] tabSplit = currentLine.split("\t");
-			String ensgKey = tabSplit[0];
+			String ensgKey = tabSplit[0].trim();
+			// Some orthopairs gene-protein files contain proteins with no gene ID. Skip them, so that no
+			// ReferenceDNASequence with an empty identifier (display name "ENSEMBL:") is created.
+			if (ensgKey.isEmpty() || tabSplit.length < 2)
+			{
+				logger.warn("Skipping gene-protein mapping line with no gene ID or proteins: '" + currentLine + "'");
+				continue;
+			}
 			String[] proteins = tabSplit[1].split(" ");
 			for (String protein : proteins)
 			{
