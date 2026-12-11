@@ -1,0 +1,2198 @@
+{
+   "achi" : {
+      "name" : [
+         "Actinidia chinensis"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Actinidia_chinensis_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ACH"
+   },
+   "acom" : {
+      "name" : [
+         "Ananas comosus"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Ananas_comosus_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ACO"
+   },
+   "adur" : {
+      "refdb" : {
+         "access" : "http:\/\/peanutbase.org\/feature\/Arachis\/duranensis\/gene\/###ID###",
+         "dbname" : [
+            "PeanutBase_Ad"
+         ],
+         "url" : "http:\/\/peanutbase.org\/"
+      },
+      "name" : [
+         "Arachis duranensis"
+      ],
+      "abbreviation": "ADU"
+   },
+   "ahal" : {
+      "name" : [
+         "Arabidopsis halleri"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Arabidopsis_halleri_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "AHA"
+   },
+   "alyr" : {
+      "name" : [
+         "Arabidopsis lyrata"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Arabidopsis_lyrata_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ALY"
+   },
+   "aipa" : {
+      "refdb" : {
+         "access" : "http:\/\/peanutbase.org\/feature\/Arachis\/ipaensis\/gene\/###ID###",
+         "dbname" : [
+            "PeanutBase_Ai"
+         ],
+         "url" : "http:\/\/peanutbase.org\/"
+      },
+      "name" : [
+         "Arachis ipaensis"
+      ],
+      "abbreviation": "AIP"
+   },
+   "ahyp" : {
+      "name" : [
+         "Arachis hypogaea"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Arachis_hypogaea_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "AHY"
+   },
+   "aoff" : {
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Asparagus_officinalis_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "name" : [
+         "Asparagus officinalis"
+      ],
+      "abbreviation": "AOF"
+   },
+   "atau" : {
+      "name" : [
+         "Aegilops tauschii"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Aegilops_tauschii_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ATA"
+   },
+   "aumb" : {
+      "name" : [
+         "Aegilops umbellulata"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Aegilops_umbellulata_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "AUM"
+   },
+   "atha" : {
+      "alt_refdb" : {
+         "access" : "http:\/\/www.arabidopsis.org\/servlets\/TairObject?type=locus&name=###ID###",
+         "dbname" : [
+            "TAIR"
+         ],
+         "url" : "http:\/\/www.arabidopsis.org"
+      },
+      "name" : [
+         "Arabidopsis thaliana"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Arabidopsis_thaliana_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ATH"
+   },
+   "atri" : {
+      "name" : [
+         "Amborella trichopoda"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Amborella_trichopoda_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ATR"
+   },
+   "asat" : {
+      "name" : [
+         "Avena sativa"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Avena_sativa_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ASA"
+   },
+   "bdis" : {
+      "name" : [
+         "Brachypodium distachyon"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Brachypodium_distachyon_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "BDI"
+   },
+   "bjun" : {
+      "name" : [
+         "Brassica juncea"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Brassica_juncea_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "BJU"
+   },
+   "bnap" : {
+      "name" : [
+         "Brassica napus"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Brassica_napus_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "BNA"
+   },
+   "bole" : {
+      "name" : [
+         "Brassica oleracea"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Brassica_oleracea_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "BOL"
+   },
+   "brap" : {
+      "name" : [
+         "Brassica rapa"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Brassica_rapa_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "BRA"
+   },
+   "bvul" : {
+      "name" : [
+         "Beta vulgaris"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Beta_vulgaris_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "BVU"
+   },
+   "cann" : {
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Capsicum_annuum_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "name" : [
+         "Capsicum annuum"
+      ],
+      "abbreviation": "CAN"
+   },
+   "cari" : {
+      "refdb" : {
+         "access" : "https:\/\/phytozome.jgi.doe.gov\/pz\/portal.html#!results?search=0&crown=1&star=1&method=5236&searchText=###ID###",
+         "dbname" : [
+            "NCBI_Ca"
+         ],
+         "url" : "http:\/\/www.ncbi.nlm.nih.gov\/"
+      },
+      "name" : [
+         "Cicer arietinum"
+      ],
+      "abbreviation": "CAR"
+   },
+   "casa" : {
+      "name" : [
+         "Camelina sativa"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Camelina_sativa_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "CST"
+   },
+   "cbra" : {
+      "name" : [
+         "Chara braunii"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Chara_braunii_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "CBA"
+   },
+   "ccaj" : {
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Coffea_canephora_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "name" : [
+         "Cajanus cajan"
+      ],
+      "abbreviation": "CCA"
+   },
+   "ccan" : {
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Coffea_canephora_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "name" : [
+         "Coffea canephora"
+      ],
+      "abbreviation": "CCN"
+   },
+   "ccap" : {
+      "name" : [
+         "Corchorus capsularis"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Corchorus_capsularis_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "CCP"
+   },
+   "ccar" : {
+      "name" : [
+         "Cynara cardunculus var. scolymus"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Cynara_cardunculus_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "CCD"
+   },
+   "ccit" : {
+      "name" : [
+         "Corymbia citriodora"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Corymbia_citriodora_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "CCI"
+   },
+   "ccle" : {
+      "name" : [
+         "Citrus clementina"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Citrus_clementina_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "CCL"
+   },
+   "ccri" : {
+      "name" : [
+         "Chondrus crispus"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Chondrus_crispus_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "CCR"
+   },
+   "clan" : {
+      "refdb" : {
+         "access" : "http:\/\/cucurbitgenomics.org\/feature\/gene\/###ID###",
+         "dbname" : [
+            "CuGenDB"
+         ],
+         "url" : "http:\/\/cucurbitgenomics.org"
+      },
+      "name" : [
+         "Citrullus lanatus"
+      ],
+      "abbreviation": "CLA"
+   },
+   "cmel" : {
+      "name" : [
+         "Cucumis melo"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Cucumis_melo_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "CML"
+   },
+   "cmer" : {
+      "name" : [
+         "Cyanidioschyzon merolae"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Cyanidioschyzon_merolae_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "CME"
+   },
+   "cnst" : {
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Cannabis_sativa_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "name" : [
+         "Cannabis sativa"
+      ],
+      "abbreviation": "CSC"
+   },
+   "coli" : {
+      "refdb" : {
+         "access" : "https:\/\/www.uniprot.org\/uniprot\/###ID###",
+         "dbname" : [
+            "NCBI_Co"
+         ],
+         "url" : "https:\/\/www.uniprot.org"
+      },
+      "name" : [
+         "Corchorus olitorius"
+      ],
+      "abbreviation": "COL"
+   },
+   "cqui" : {
+      "name" : [
+         "Chenopodium quinoa"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Chenopodium_quinoa_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "CQI"
+   },
+   "crei" : {
+      "name" : [
+         "Chlamydomonas reinhardtii"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Chlamydomonas_reinhardtii_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "CRE"
+   },
+   "crub" : {
+      "refdb" : {
+         "access" : "https:\/\/phytozome.jgi.doe.gov\/pz\/portal.html#!results?search=0&crown=1&star=1&method=3123&searchText=###ID###",
+         "dbname" : [
+            "Phytozome_Cru"
+         ],
+         "url" : "https:\/\/phytozome.jgi.doe.gov\/"
+      },
+      "name" : [
+         "Capsella rubella"
+      ],
+      "abbreviation": "CRU"
+   },
+   "csat" : {
+      "name" : [
+         "Cucumis sativus"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Cucumis_sativus_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "CSA"
+   },
+   "csin" : {
+      "refdb" : {
+         "access" : "http:\/\/phytozome.jgi.doe.gov\/pz\/portal.html#!results?search=0&crown=1&star=1&method=2312&searchText=###ID###",
+         "dbname" : [
+            "Phytozome_Cs"
+         ],
+         "url" : "http:\/\/phytozome.jgi.doe.gov\/"
+      },
+      "name" : [
+         "Citrus sinensis"
+      ],
+      "abbreviation": "CSI"
+   },
+   "csti" : {
+      "refdb" : {
+         "access" : "http:\/\/genome.ccbr.utoronto.ca\/cgi-bin\/hgTracks?hgsid=228053&clade=plant&org=C.+sativa&db=canSat3&position=###ID###",
+         "dbname" : [
+            "CCBR-UToronto"
+         ],
+         "url" : "http:\/\/genome.ccbr.utoronto.ca\/"
+      },
+      "name" : [
+         "Cannabis sativa subsp. Indica"
+      ],
+      "abbreviation": "CSK"
+   },
+   "dcar" : {
+      "name" : [
+         "Daucus carota"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Daucus_carota_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "DCA"
+   },
+   "dexi" : {
+      "name" : [
+         "Digitaria exilis"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Digitaria_exilis_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "DEX"
+   },
+   "drot" : {
+      "name" : [
+         "Dioscorea rotundata"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Dioscorea_rotundata_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "DRO"
+   },
+   "ecga" : {
+      "name" : [
+         "Echinochloa crus-galli"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Echinochloa_crus_galli_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ECG"
+   },
+   "ecur" : {
+      "name" : [
+         "Eragrostis curvula"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Eragrostis_curvula_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ECU"
+   },
+   "egra" : {
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Eucalyptus_grandis_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "name" : [
+         "Eucalyptus grandis"
+      ],
+      "abbreviation": "EGR"
+   },
+   "etef" : {
+      "name" : [
+         "Eragrostis tef"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Eragrostis_tef_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ETE"
+   },
+   "fcar" : {
+      "name" : [
+         "Ficus carica"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Ficus_carica_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "FCR"
+   },
+   "fves" : {
+      "refdb" : {
+         "access" : "http:\/\/phytozome.jgi.doe.gov\/pz\/portal.html#!results?search=0&crown=1&star=1&method=3309&searchText=###ID###",
+         "dbname" : [
+            "Phytozome_Fv"
+         ],
+         "url" : "http:\/\/phytozome.jgi.doe.gov\/"
+      },
+      "name" : [
+         "Fragaria vesca"
+      ],
+      "abbreviation": "FVE"
+   },
+   "fexc" : {
+      "name" : [
+         "Fraxinus excelsior (European ash)"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Fraxinus_excelsior_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "FEX"
+   },
+   "gmax" : {
+      "name" : [
+         "Glycine max"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Glycine_max_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "GMA"
+   },
+   "gsoj" : {
+      "name" : [
+         "Glycine soja"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Glycine_soja_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "GSO"
+   },
+   "grai" : {
+      "name" : [
+         "Gossypium raimondii"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Gossypium_raimondii_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "GRA"
+   },
+   "gsul" : {
+      "name" : [
+         "Galdieria sulphuraria"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Galdieria_sulphuraria_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "GSU"
+   },
+   "hann" : {
+      "name" : [
+         "Helianthus annuus"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Helianthus_annuus_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "HAN"
+   },
+   "hlup" : {
+      "refdb" : {
+         "access" : "\/pages\/content\/release-summary\/",
+         "dbname" : [
+            "Hendrix"
+         ],
+         "url" : "http:\/\/hendrixlab.cgrb.oregonstate.edu\/"
+      },
+      "name" : [
+         "Humulus lupulus var. lupulus"
+      ],
+      "abbreviation": "HLP"
+   },
+   "hluh" : {
+      "refdb" : {
+         "access" : "\/pages\/content\/release-summary\/",
+         "dbname" : [
+            "Hendrix"
+         ],
+         "url" : "http:\/\/hendrixlab.cgrb.oregonstate.edu\/"
+      },
+      "name" : [
+         "Humulus lupulus"
+      ],
+      "abbreviation": "HLH"
+   },
+   "hvul" : {
+      "name" : [
+         "Hordeum vulgare"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Hordeum_vulgare_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "HVU"
+   },
+   "itri" : {
+      "name" : [
+         "Ipomoea triloba"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Ipomoea_triloba_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ITR"
+   },
+   "jcur" : {
+      "refdb" : {
+         "access" : "http:\/\/www.kazusa.or.jp\/jatropha_3.0\/cgi-bin\/orfinfo.cgi?db=jatropha&id=###ID###",
+         "dbname" : [
+            "KDRI_Jc"
+         ],
+         "url" : "http:\/\/www.kazusa.or.jp\/jatropha\/"
+      },
+      "name" : [
+         "Jatropha curcas"
+      ],
+      "abbreviation": "JCU"
+   },
+   "jreg" : {
+      "name" : [
+         "Juglans regia"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Juglans_regia_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "JRE"
+   },
+   "lang" : {
+      "name" : [
+         "Lupinus angustifolius"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Lupinus_angustifolius_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "LAN"
+   },
+   "lope" : {
+      "name" : [
+         "Lolium perenne"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Lolium_perenne_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "LPR"
+   },
+   "lper" : {
+      "name" : [
+         "Leersia perrieri"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Leersia_perrieri_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "LPE"
+   },
+   "lpur" : {
+      "name" : [
+         "Lablab purpureus"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Lablab_purpureus_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "LPU"
+   },
+   "lsat" : {
+      "name" : [
+         "Lactuca sativa"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Lactuca_sativa_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "LSA"
+   },
+   "lasa" : {
+      "name" : [
+         "Lathyrus sativus"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Lathyrus_sativus_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "LST"
+   },
+   "macu" : {
+      "name" : [
+         "Musa acuminata"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Musa_acuminata_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "MAC"
+   },
+   "mdom" : {
+      "refdb" : {
+         "access" : "http:\/\/phytozome.jgi.doe.gov\/pz\/portal.html#!results?search=0&crown=1&star=1&method=3124&searchText=###ID###",
+         "dbname" : [
+            "Phytozome_Md"
+         ],
+         "url" : "http:\/\/phytozome.jgi.doe.gov\/"
+      },
+      "name" : [
+         "Malus domestica"
+      ],
+      "abbreviation": "MDO"
+   },
+   "mesc" : {
+      "name" : [
+         "Manihot esculenta"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Manihot_esculenta_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "MES"
+   },
+   "mgut" : {
+      "refdb" : {
+         "access" : "http:\/\/phytozome.jgi.doe.gov\/pz\/portal.html#!results?search=0&crown=1&star=1&method=3464&searchText=###ID###",
+         "dbname" : [
+            "Phytozome_Mg"
+         ],
+         "url" : "http:\/\/phytozome.jgi.doe.gov\/"
+      },
+      "name" : [
+         "Erythranthe guttata"
+      ],
+      "abbreviation": "MGU"
+   },
+   "mpol" : {
+      "name" : [
+         "Marchantia polymorpha"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Marchantia_polymorpha_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "MPO"
+   },
+   "mtru" : {
+      "name" : [
+         "Medicago truncatula"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Medicago_truncatula_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "MTR"
+   },
+   "natt" : {
+      "name" : [
+         "Nicotiana attenuata"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Nicotiana_attenuata_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "NAT"
+   },
+   "ncol" : {
+      "name" : [
+         "Nymphaea colorata"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Nymphaea_colorata_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "NCO"
+   },
+   "nnuc" : {
+      "refdb" : {
+         "access" : "https:\/\/bioinformatics.psb.ugent.be\/plaza\/versions\/plaza_v4_dicots\/genes\/view\/###ID###",
+         "dbname" : [
+            "iPlant"
+         ],
+         "url" : "https:\/\/bioinformatics.psb.ugent.be\/plaza\/"
+      },
+      "name" : [
+         "Nelumbo nucifera"
+      ],
+      "abbreviation": "NNU"
+   },
+   "oaus" : {
+      "refdb" : {
+         "access" : "\/pages\/content\/release-summary\/",
+         "dbname" : [
+            "Jaiswal"
+         ],
+         "url" : "http:\/\/jaiswallab.cgrb.oregonstate.edu\/"
+      },
+      "name" : [
+         "Oryza australiensis"
+      ],
+      "abbreviation": "OAU"
+   },
+   "obar" : {
+      "name" : [
+         "Oryza barthii"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Oryza_barthii_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "OBA"
+   },
+   "obra" : {
+      "name" : [
+         "Oryza brachyantha"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Oryza_brachyantha_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "OBR"
+   },
+   "oeur" : {
+      "name" : [
+         "Olea europaea var. sylvestris"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Olea_europaea_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "OES"
+   },
+   "oleu" : {
+      "name" : [
+         "Olea europaea"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Olea_europaea_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "OEU"
+   },
+   "ogla" : {
+      "name" : [
+         "Oryza glaberrima"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Oryza_glaberrima_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "OGL"
+   },
+   "oglu" : {
+      "name" : [
+         "Oryza glumaepatula"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Oryza_glumaepatula_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "OGU"
+   },
+   "ogra" : {
+      "refdb" : {
+         "access" : "\/pages\/content\/release-summary\/",
+         "dbname" : [
+            "Jaiswal"
+         ],
+         "url" : "http:\/\/jaiswallab.cgrb.oregonstate.edu\/"
+      },
+      "name" : [
+         "Oryza meyeriana var. granulata"
+      ],
+      "abbreviation": "OGR"
+   },
+   "okas" : {
+      "refdb" : {
+         "access" : "\/pages\/content\/release-summary\/",
+         "dbname" : [
+            "Jaiswal"
+         ],
+         "url" : "http:\/\/jaiswallab.cgrb.oregonstate.edu\/"
+      },
+      "name" : [
+         "Oryza sativa aus subgroup"
+      ],
+      "abbreviation": "OKA"
+   },
+   "olon" : {
+      "name" : [
+         "Oryza longistaminata"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Oryza_longistaminata_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "OLO"
+   },
+   "oluc" : {
+      "name" : [
+         "Ostreococcus lucimarinus"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Ostreococcus_lucimarinus_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "OLU"
+   },
+   "omer" : {
+      "name" : [
+         "Oryza meridionalis"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Oryza_meridionalis_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "OME"
+   },
+   "omin" : {
+      "refdb" : {
+         "access" : "\/pages\/content\/release-summary\/",
+         "dbname" : [
+            "Jaiswal"
+         ],
+         "url" : "http:\/\/jaiswallab.cgrb.oregonstate.edu\/"
+      },
+      "name" : [
+         "Oryza minuta"
+      ],
+      "abbreviation": "OMI"
+   },
+   "oniv" : {
+      "name" : [
+         "Oryza nivara"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Oryza_nivara_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ONI"
+   },
+   "ooff" : {
+      "refdb" : {
+         "access" : "\/pages\/content\/release-summary\/",
+         "dbname" : [
+            "Jaiswal"
+         ],
+         "url" : "http:\/\/jaiswallab.cgrb.oregonstate.edu\/"
+      },
+      "name" : [
+         "Oryza officinalis"
+      ],
+      "abbreviation": "OOF"
+   },
+   "opun" : {
+      "name" : [
+         "Oryza punctata"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Oryza_punctata_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "OPU"
+   },
+   "oruf" : {
+      "name" : [
+         "Oryza rufipogon"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Oryza_rufipogon_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ORU"
+   },
+   "osai" : {
+      "name" : [
+         "Oryza sativa Indica Group"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Oryza_sativa_Indica_Group_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "OSI"
+   },
+   "osat" : {
+      "name" : [
+         "Oryza sativa"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Oryza_sativa_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "OSA"
+   },
+   "pabi" : {
+      "refdb" : {
+         "access" : "http:\/\/congenie.org\/gene?id=###ID###",
+         "dbname" : [
+            "Congenie"
+         ],
+         "url" : "http:\/\/congenie.org\/"
+      },
+      "name" : [
+         "Picea abies"
+      ],
+      "abbreviation": "PAB"
+   },
+   "pavi" : {
+      "name" : [
+         "Prunus avium"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Prunus_avium_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "PAV"
+   },
+   "pdac" : {
+      "refdb" : {
+         "access" : "\/pages\/content\/release-summary\/",
+         "dbname" : [
+            "Jaiswal"
+         ],
+         "url" : "http:\/\/jaiswallab.cgrb.oregonstate.edu\/"
+      },
+      "name" : [
+         "Phoenix dactylifera"
+      ],
+      "abbreviation": "PDA"
+   },
+   "pedu" : {
+      "refdb" : {
+         "access" : "https:\/\/bioinformatics.psb.ugent.be\/plaza\/versions\/plaza_v4_monocots\/genes\/view\/###ID###",
+         "dbname" : [
+            "NCGR"
+         ],
+         "url" : "https:\/\/bioinformatics.psb.ugent.be\/plaza\/"
+      },
+      "name" : [
+         "Phyllostachys edulis"
+      ],
+      "abbreviation": "PED"
+   },
+   "phal" : {
+      "name" : [
+         "Panicum hallii (\"FIL2\")"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Panicum_hallii_fil2_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "PHA"
+   },
+   "phvh" : {
+      "name" : [
+         "Panicum hallii var. hallii (\"HAL2\")"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_panicum_hallii_hal2_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "PHH"
+   },
+   "ppat" : {
+      "name" : [
+         "Physcomitrella patens"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Physcomitrella_patens_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "PPA"
+   },
+   "pper" : {
+      "name" : [
+         "Prunus persica"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Prunus_persica_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "PPE"
+   },
+   "psat" : {
+      "name" : [
+         "Pisum sativum"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Pisum_sativum_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "PSA"
+   },
+   "psom" : {
+      "name" : [
+         "Papaver somniferum"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Papaver_somniferum_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "PSO"
+   },
+   "ptae" : {
+      "refdb" : {
+         "access" : "\/pages\/content\/release-summary\/",
+         "dbname" : [
+            "Jaiswal"
+         ],
+         "url" : "http:\/\/jaiswallab.cgrb.oregonstate.edu\/"
+      },
+      "name" : [
+         "Pinus taeda"
+      ],
+      "abbreviation": "PTA"
+   },
+   "ptri" : {
+      "name" : [
+         "Populus trichocarpa"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Populus_trichocarpa_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "PTI"
+   },
+   "pver" : {
+      "name" : [
+         "Pistacia vera"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Pistacia_vera_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "PVE"
+   },
+   "pvul" : {
+      "name" : [
+         "Phaseolus vulgaris"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Phaseolus_vulgaris_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "PVU"
+   },
+   "qlob" : {
+      "name" : [
+         "Quercus lobata"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Quercas_lobata_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "QLO"
+   },
+   "qsub" : {
+      "name" : [
+         "Quercus suber"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Quercas_suber_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "QSU"
+   },
+   "rchi" : {
+      "name" : [
+         "Rosa chinensis"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Rosa_chinensis_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "RCH"
+   },
+   "sbic" : {
+      "name" : [
+         "Sorghum bicolor"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Sorghum_bicolor_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "SBI"
+   },
+   "scer" : {
+      "name" : [
+         "Secale cereale"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Secale_cereale_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "SCR"
+   },
+   "sind" : {
+      "name" : [
+         "Sesamum indicum"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Sesamum_indicum_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "SIN"
+   },
+   "shis" : {
+      "refdb" : {
+         "access" : "https://salviagdb.org/jbrowse/?data=data/jaiswal_chia&loc=###ID###",
+         "dbname" : [
+            "Jaiswal"
+         ],
+         "url" : "https://salviagdb.org/jbrowse/?data=data/jaiswal_chia&loc=###ID###"
+      },
+      "name" : [
+         "Salvia hispanica"
+      ],
+      "abbreviation": "SHI"
+   },
+   "sita" : {
+      "name" : [
+         "Setaria italica"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Setaria_italica_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "SIT"
+   },
+   "slyc" : {
+      "name" : [
+         "Solanum lycopersicum"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Solanum_lycopersicum_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "SLY"
+   },
+   "smoe" : {
+      "name" : [
+         "Selaginella moellendorffii"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Selaginella_moellendorffii_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "SMO"
+   },
+   "spcc" : {
+      "refdb" : {
+         "access" : "http:\/\/cyano.genome.jp\/cgi-bin\/cyorf_view.cgi?ORG=syn&ACCESSION=###ID###",
+         "dbname" : [
+            "MicrobeDB"
+         ],
+         "url" : "http:\/\/cyano.genome.jp"
+      },
+      "name" : [
+         "Synechocystis sp. PCC 6803"
+      ],
+      "abbreviation": "SPC"
+   },
+   "sste" : {
+      "name" : [
+         "Sphenostylis stenocarpa"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Sphenostylis_stenocarpa_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "SST"
+   },
+   "sspo" : {
+      "name" : [
+         "Saccharum spontaneum"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Saccharum_spontaneum_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "SSP"
+   },
+   "stub" : {
+      "name" : [
+         "Solanum tuberosum"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Solanum_tuberosum_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "STU"
+   },
+   "svir" : {
+      "name" : [
+         "Setaria viridis"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Setaria_viridis_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "SVI"
+   },
+   "taes" : {
+      "name" : [
+         "Triticum aestivum"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Triticum_aestivum_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "TAE"
+   },
+   "tcac" : {
+      "name" : [
+         "Theobroma cacao"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Theobroma_cacao_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "TCA"
+   },
+   "tdic" : {
+      "name" : [
+         "Triticum dicoccoides"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Triticum_dicoccoides_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "TDI"
+   },
+   "tpra" : {
+      "name" : [
+         "Trifolium pratense"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Trifolium_pratense_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "TPR"
+   },
+   "tspe" : {
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Triticum_spelta_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "name" : [
+         "Triticum spelta subsp. spelta"
+      ],
+      "abbreviation": "TSP"
+   },
+   "ttim" : {
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Triticum_timopheevii_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "name" : [
+         "Triticum timopheevii subsp. timopheevii"
+      ],
+      "abbreviation": "TTI"
+   },
+   "ttur" : {
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Triticum_turgidum_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "name" : [
+         "Triticum turgidum"
+      ],
+      "abbreviation": "TTU"
+   },
+   "tura" : {
+      "name" : [
+         "Triticum urartu"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Triticum_urartu_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "TUR"
+   },
+   "vfab" : {
+      "name" : [
+         "Vicia faba var. faba"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Vicia_faba_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "VFA"
+   },
+   "vang" : {
+      "name" : [
+         "Vigna angularis"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Vigna_angularis_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "VAN"
+   },
+   "vrad" : {
+      "name" : [
+         "Vigna radiata"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Vigna_radiata_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "VRA"
+   },
+   "vung" : {
+      "name" : [
+         "Vigna unguiculata"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Vigna_unguiculata_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "VUN"
+   },
+   "vvin" : {
+      "name" : [
+         "Vitis vinifera"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Vitis_vinifera_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "VVN"
+   },
+   "zjap" : {
+      "refdb" : {
+         "access" : "http:\/\/zoysia.kazusa.or.jp\/cgi-bin\/info.cgi?id=###ID###",
+         "dbname" : [
+            "KDRI_Zj"
+         ],
+         "url" : "http:\/\/zoysia.kazusa.or.jp\/"
+      },
+      "name" : [
+         "Zoysia japonica"
+      ],
+      "abbreviation": "ZJA"
+   },
+   "zmy5" : {
+      "alt_refdb" : {
+         "access" : "http:\/\/www.maizegdb.org\/gene_center\/gene\/###ID###",
+         "dbname" : [
+            "MaizeGDB"
+         ],
+         "url" : "http:\/\/maizegdb.org\/"
+      },
+      "name" : [
+         "Zea mays ver5"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Zea_mays_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ZMY"
+   },
+   "zmay" : {
+      "alt_refdb" : {
+         "access" : "http:\/\/www.maizegdb.org\/gene_center\/gene\/###ID###",
+         "dbname" : [
+            "MaizeGDB"
+         ],
+         "url" : "http:\/\/maizegdb.org\/"
+      },
+      "name" : [
+         "Zea mays"
+      ],
+      "refdb" : {
+         "access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "dbname" : [
+            "ENSEMBL",
+            "Ensembl",
+            "ENSEMBL_Zea_mays_PROTEIN"
+         ],
+         "ensg_access" : "http:\/\/ensembl.gramene.org\/Gene\/Summary?g=###ID###",
+         "url" : "http:\/\/ensembl.gramene.org"
+      },
+      "abbreviation": "ZMA"
+   }
+}
