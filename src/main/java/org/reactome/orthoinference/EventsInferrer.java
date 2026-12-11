@@ -54,10 +54,31 @@ public class EventsInferrer
 	private static OrthologousPathwayDiagramGenerator orthologousPathwayDiagramGenerator;
 	private static final String INFERRED_EVIDENCE_TYPE_DISPLAY_NAME = "inferred by electronic annotation";
 
+	// Defaults for the settings below. These reproduce the historical behaviour of this module (human as source
+	// species, PANTHER homology data, 75% threshold), so a config file that omits the keys produces exactly the
+	// same output as before.
+	private static final String DEFAULT_REF_SPECIES_CODE = "hsap";
+	private static final String DEFAULT_REF_SPECIES_NAME = "Homo sapiens";
+	private static final String DEFAULT_REF_SPECIES_STABLE_ID_PREFIX = "HSA";
+	private static final int DEFAULT_INFERENCE_THRESHOLD = 75;
+	private static final String DEFAULT_HOMOLOGY_SOURCE_NAME = "PANTHER";
+	private static final String DEFAULT_HOMOLOGY_SOURCE_URL = "http://www.pantherdb.org/about.jsp";
+
+	// Settings describing the species that orthology is projected FROM, the homology data used, and the
+	// Complex/Polymer inference threshold. Populated from the config file by configureReferenceSettings().
+	public static String refSpeciesCode = DEFAULT_REF_SPECIES_CODE;
+	public static String refSpeciesName = DEFAULT_REF_SPECIES_NAME;
+	public static String refSpeciesStableIdPrefix = DEFAULT_REF_SPECIES_STABLE_ID_PREFIX;
+	public static int inferenceThreshold = DEFAULT_INFERENCE_THRESHOLD;
+	public static String homologySourceName = DEFAULT_HOMOLOGY_SOURCE_NAME;
+	public static String homologySourceUrl = DEFAULT_HOMOLOGY_SOURCE_URL;
+
 	@SuppressWarnings("unchecked")
 	public static void inferEvents(Properties props, String species) throws Exception
 	{
 		logger.info("Preparing DB Adaptor and setting project variables");
+		// Read the reference-species/homology-source/threshold settings first, since everything below depends on them.
+		configureReferenceSettings(props);
 		// Set up DB adaptor using config.properties file
 		String username = props.getProperty("release.database.user");
 		String password = props.getProperty("release.database.password");
@@ -99,8 +120,8 @@ public class EventsInferrer
 		String ensemblDatabaseType = (String) refDb.get("use_gk_central_ensembl_ref_db");
 
 		// Creates two files that a) list reactions that are eligible for inference and b) those that are successfully inferred
-		String eligibleFilename = "eligible_" + species	+ "_75.txt";
-		String inferredFilename = "inferred_" + species + "_75.txt";
+		String eligibleFilename = "eligible_" + species + "_" + inferenceThreshold + ".txt";
+		String inferredFilename = "inferred_" + species + "_" + inferenceThreshold + ".txt";
 		createNewFile(eligibleFilename);
 		createNewFile(inferredFilename);
 		ReactionInferrer.setEligibleFilename(eligibleFilename);
@@ -110,10 +131,10 @@ public class EventsInferrer
 		// Set static variables (DB/Species Instances, mapping files) that will be repeatedly used
 		setInstanceEdits(personId);
 		try {
-			readAndSetHomologueMappingFile(species, "hsap", pathToOrthopairs);
+			readAndSetHomologueMappingFile(species, refSpeciesCode, pathToOrthopairs);
 			readAndSetGeneNameMappingFile(species, pathToOrthopairs);
 		} catch (Exception e) {
-			logger.fatal("Unable to locate " + speciesName +" mapping file: hsap_" + species + "_mapping.tsv. Orthology prediction not possible.");
+			logger.fatal("Unable to locate " + speciesName +" mapping file: " + refSpeciesCode + "_" + species + "_mapping.tsv. Orthology prediction not possible.");
 			e.printStackTrace();
 			System.exit(1);
 		}
@@ -137,16 +158,16 @@ public class EventsInferrer
 /**
  *  Start of ReactionlikeEvent inference. Retrieves all human ReactionlikeEvents, and attempts to infer each for the species.
  */
-		// Gets DB instance of source species (human)
-		Collection<GKInstance> sourceSpeciesInst = (Collection<GKInstance>) dbAdaptor.fetchInstanceByAttribute("Species", "name", "=", "Homo sapiens");
+		// Gets DB instance of the source (reference) species
+		Collection<GKInstance> sourceSpeciesInst = (Collection<GKInstance>) dbAdaptor.fetchInstanceByAttribute("Species", "name", "=", refSpeciesName);
 		if (sourceSpeciesInst.isEmpty())
 		{
-			logger.fatal("Could not find Species instance for Homo sapiens");
+			logger.fatal("Could not find Species instance for " + refSpeciesName);
 			System.exit(1);
 		}
 		long humanInstanceDbId = sourceSpeciesInst.iterator().next().getDBID();
 		orthologousPathwayDiagramGenerator = new OrthologousPathwayDiagramGenerator(dbAdaptor, dbAdaptorPrev, speciesInst, personId, humanInstanceDbId);
-		// Gets Reaction instances of source species (human)
+		// Gets Reaction instances of the source (reference) species
 		Collection<GKInstance> reactionInstances = (Collection<GKInstance>) dbAdaptor.fetchInstanceByAttribute("ReactionlikeEvent", "species", "=", humanInstanceDbId);
 
 		List<Long> dbids = new ArrayList<>();
@@ -200,6 +221,38 @@ public class EventsInferrer
 		orthologousPathwayDiagramGenerator.generateOrthologousPathwayDiagrams();
 		outputReport(species);
 		logger.info("Finished orthoinference of " + speciesName);
+	}
+
+	/**
+	 * Read the reference-species, homology-source and inference-threshold settings from the config file. Any key that
+	 * is missing or blank falls back to the default declared on the corresponding field, which is the human/PANTHER/75%
+	 * behaviour this module has always used. Called once at the start of inferEvents, before any of these values are read.
+	 * @param props Properties - the loaded config.properties contents.
+	 */
+	private static void configureReferenceSettings(Properties props)
+	{
+		refSpeciesCode = getPropertyOrDefault(props, "referenceSpeciesCode", DEFAULT_REF_SPECIES_CODE);
+		refSpeciesName = getPropertyOrDefault(props, "referenceSpeciesName", DEFAULT_REF_SPECIES_NAME);
+		refSpeciesStableIdPrefix = getPropertyOrDefault(props, "referenceSpeciesStableIdPrefix", DEFAULT_REF_SPECIES_STABLE_ID_PREFIX);
+		homologySourceName = getPropertyOrDefault(props, "homologySourceName", DEFAULT_HOMOLOGY_SOURCE_NAME);
+		homologySourceUrl = getPropertyOrDefault(props, "homologySourceUrl", DEFAULT_HOMOLOGY_SOURCE_URL);
+		String threshold = getPropertyOrDefault(props, "inferenceThreshold", String.valueOf(DEFAULT_INFERENCE_THRESHOLD));
+		try {
+			inferenceThreshold = Integer.parseInt(threshold);
+		} catch (NumberFormatException e) {
+			inferenceThreshold = DEFAULT_INFERENCE_THRESHOLD;
+			logger.warn("'inferenceThreshold' value '" + threshold + "' is not an integer -- using the default of " + DEFAULT_INFERENCE_THRESHOLD);
+		}
+		logger.info("Reference species: " + refSpeciesName + " (code: " + refSpeciesCode + ", stable identifier prefix: " + refSpeciesStableIdPrefix + ")");
+		logger.info("Homology source: " + homologySourceName + " (" + homologySourceUrl + ")");
+		logger.info("Complex/Polymer inference threshold: " + inferenceThreshold + "%");
+	}
+
+	// Returns the trimmed value of the given property, or the supplied default if the key is absent or blank.
+	private static String getPropertyOrDefault(Properties props, String key, String defaultValue)
+	{
+		String value = props.getProperty(key);
+		return (value == null || value.trim().isEmpty()) ? defaultValue : value.trim();
 	}
 
 	/**
@@ -280,7 +333,7 @@ public class EventsInferrer
 		if (!Files.exists(Paths.get(reportFilename))) {
 			createNewFile(reportFilename);
 		}
-		String results = "hsap to " + species + ":\t" + inferredCount + " out of " + eligibleCount + " eligible reactions (" + String.format("%.2f", percentInferred) + "%)\n";
+		String results = refSpeciesCode + " to " + species + ":\t" + inferredCount + " out of " + eligibleCount + " eligible reactions (" + String.format("%.2f", percentInferred) + "%)\n";
 		Files.write(Paths.get(reportFilename), results.getBytes(), StandardOpenOption.APPEND);
 	}
 
@@ -347,13 +400,13 @@ public class EventsInferrer
 		summationInst.setDbAdaptor(dbAdaptor);
 		summationInst.addAttributeValue(created, instanceEditInst);
 		String summationText = "This event has been computationally inferred from an event that has been " +
-			"demonstrated in another species.<p>The inference is based on the homology mapping from PANTHER. " +
+			"demonstrated in another species.<p>The inference is based on the homology mapping from " + homologySourceName + ". " +
 			"Briefly, reactions for which all involved PhysicalEntities (in input, output and catalyst) have a " +
-			"mapped orthologue/paralogue (for complexes at least 75% of components must have a mapping) are " +
+			"mapped orthologue/paralogue (for complexes at least " + inferenceThreshold + "% of components must have a mapping) are " +
 			"inferred to the other species. High level events are also inferred for these events to allow for " +
 			"easier navigation.<p><a href='/electronic_inference_compara.html' target = 'NEW'>More details and " +
-			"caveats of the event inference in Reactome.</a> For details on PANTHER see also: " +
-			"<a href='http://www.pantherdb.org/about.jsp' target='NEW'>http://www.pantherdb.org/about.jsp</a>";
+			"caveats of the event inference in Reactome.</a> For details on " + homologySourceName + " see also: " +
+			"<a href='" + homologySourceUrl + "' target='NEW'>" + homologySourceUrl + "</a>";
 		summationInst.addAttributeValue(text, summationText);
 		summationInst.addAttributeValue(_displayName, summationText);
 		summationInst = InstanceUtilities.checkForIdenticalInstances(summationInst, null);

@@ -173,7 +173,8 @@ public class OrthologousEntityGenerator {
 		return homolEWASIdenticals.get(ewasInst);
 	}
 	// Infers Complex or Polymer instances. These instances are generally comprised of more than 1 PhysicalEntity, and calls 'createOrthoEntity' for each one. Complex/Polymer instances
-	// are also subject to the 'countDistinctProteins' function. The result from this needs to have at least 75% of total proteins to be inferrable for inference to continue. 
+	// are also subject to the 'countDistinctProteins' function. The result from this needs to have at least the configured
+	// inference threshold (EventsInferrer.inferenceThreshold, 75% by default) of total proteins to be inferrable for inference to continue. 
 	private static GKInstance createInfComplexPolymer(GKInstance complexInst, boolean override) throws InvalidAttributeException, InvalidAttributeValueException, Exception
 	{
 		if (complexPolymerIdenticals.get(complexInst) == null)
@@ -183,7 +184,7 @@ public class OrthologousEntityGenerator {
 			int complexInferrableProteinCounts = complexProteinCounts.get(1);
 //			int complexMax = complexProteinCounts.get(2); // Doesn't get used, since MaxHomologue isn't a valid attribute anymore.
 			
-			// Filtering based on results of ProteinCounts and threshold (currently hard-coded at 75%).
+			// Filtering based on results of ProteinCounts and the configured inference threshold.
 			int percent = 0;
 			if (complexTotalProteinCounts > 0)
 			{
@@ -191,9 +192,9 @@ public class OrthologousEntityGenerator {
 			}
 			if (!override)
 			{
-				if ((complexTotalProteinCounts > 0 && complexInferrableProteinCounts == 0) || percent < 75)
+				if ((complexTotalProteinCounts > 0 && complexInferrableProteinCounts == 0) || percent < EventsInferrer.inferenceThreshold)
 				{
-					logger.info("Complex/Polymer protein count is below 75% threshold (" + percent + "%) -- terminating inference");
+					logger.info("Complex/Polymer protein count is below " + EventsInferrer.inferenceThreshold + "% threshold (" + percent + "%) -- terminating inference");
 					return nullInst;
 				}
 			}
@@ -435,7 +436,7 @@ public class OrthologousEntityGenerator {
 		complexSummationInst = new GKInstance(dba.getSchema().getClassByName(Summation));
 		complexSummationInst.setDbAdaptor(dba);
 		complexSummationInst.addAttributeValue(created, instanceEditInst);
-		String complexSummationText = "This complex/polymer has been computationally inferred (based on PANTHER) from a complex/polymer involved in an event that has been demonstrated in another species.";
+		String complexSummationText = "This complex/polymer has been computationally inferred (based on " + EventsInferrer.homologySourceName + ") from a complex/polymer involved in an event that has been demonstrated in another species.";
 		complexSummationInst.addAttributeValue(text, complexSummationText);
 		complexSummationInst.setAttributeValue(_displayName, complexSummationText);
 		complexSummationInst = InstanceUtilities.checkForIdenticalInstances(complexSummationInst, null);

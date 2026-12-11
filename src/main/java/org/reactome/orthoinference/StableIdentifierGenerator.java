@@ -41,9 +41,10 @@ public class StableIdentifierGenerator {
                 throw new RuntimeException(missingStableIdentifierMsg);
             }
 
-            // For now, Human is hard-coded as the source species, so we replace the stableIdentifier source species based on that assumption
+            // The source (reference) species is configurable, so the stable identifier prefix it contributes is too.
+            // It defaults to "HSA" (EventsInferrer.refSpeciesStableIdPrefix), which is the human behaviour.
             String sourceIdentifier = (String) stableIdentifierInst.getAttributeValue(identifier);
-            String targetIdentifier = sourceIdentifier.replace("HSA", speciesAbbreviation);
+            String targetIdentifier = sourceIdentifier.replace(EventsInferrer.refSpeciesStableIdPrefix, speciesAbbreviation);
             // Paralogs will have the same base stable identifier, but we want to denote when that happens.
             // We pull the value from `seenOrthoIds`, increment it and then add it to the stable identifier name (eg: R-MMU-123456-2)
             int paralogCount = Optional.ofNullable(seenOrthoIds.get(targetIdentifier)).orElse(0) + 1;
