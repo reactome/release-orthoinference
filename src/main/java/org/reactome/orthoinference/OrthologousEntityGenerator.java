@@ -128,17 +128,26 @@ public class OrthologousEntityGenerator {
 				String definedSetName = "Homologues of " + ewasInst.getAttributeValue(name);
 				infDefinedSetInst.addAttributeValue(name, definedSetName);
 				
-				GKInstance compartmentInstGk = (GKInstance) ewasInst.getAttributeValue(compartment);
-				if (compartmentInstGk.getSchemClass().isa(Compartment)) {
-					infDefinedSetInst.addAttributeValue(compartment, ewasInst.getAttributeValue(compartment));
-				} else {
-					GKInstance newCompartmentInst = InstanceUtilities.createCompartmentInstance(compartmentInstGk);
-					infDefinedSetInst.addAttributeValue(compartment, newCompartmentInst);
+				// The compartment attribute is not guaranteed to be populated. Guard against a null before
+				// dereferencing it, and omit the "[compartment]" suffix from the display name when it is
+				// absent, rather than throwing a NullPointerException part-way through an inference.
+				GKInstance compartmentInstGk = null;
+				if (ewasInst.getSchemClass().isValidAttribute(compartment)) {
+					compartmentInstGk = (GKInstance) ewasInst.getAttributeValue(compartment);
+				}
+				if (compartmentInstGk != null) {
+					if (compartmentInstGk.getSchemClass().isa(Compartment)) {
+						infDefinedSetInst.addAttributeValue(compartment, compartmentInstGk);
+					} else {
+						GKInstance newCompartmentInst = InstanceUtilities.createCompartmentInstance(compartmentInstGk);
+						infDefinedSetInst.addAttributeValue(compartment, newCompartmentInst);
+					}
 				}
 				
 				infDefinedSetInst.addAttributeValue(species, speciesInst);
 				infDefinedSetInst.addAttributeValue(hasMember, infEWASInstances);
-				String definedSetDisplayName = (String) infDefinedSetInst.getAttributeValue(name) + " [" +((GKInstance) ewasInst.getAttributeValue(compartment)).getDisplayName() + "]";
+				String definedSetDisplayName = (String) infDefinedSetInst.getAttributeValue(name)
+						+ (compartmentInstGk != null ? " [" + compartmentInstGk.getDisplayName() + "]" : "");
 				infDefinedSetInst.setAttributeValue(_displayName, definedSetDisplayName);
 				// Caching based on an instance's defining attributes. This reduces the number of 'checkForIdenticalInstance' calls, which is slow.
 				String cacheKey = InstanceUtilities.getCacheKey((GKSchemaClass) infDefinedSetInst.getSchemClass(), infDefinedSetInst);

@@ -158,7 +158,14 @@ public class EWASInferrer {
 							// This would mean attributes without the 'phospho- ' addition would retain their array of names, while attributes containing 'phospho-' would only contain a single name attribute.
 							// I've assumed this is incorrect for the rewrite -- Instances that modify the name attribute to prepend 'phospho-' retain their name array. (Justin Cook 2018)
 							infEWASInst.addAttributeValue(name, ewasNames);
-							String phosphoDisplayName = phosphoName + " [" + ((GKInstance) ewasInst.getAttributeValue(compartment)).getDisplayName() + "]";
+							// The compartment attribute is not guaranteed to be populated; omit the
+							// "[compartment]" suffix rather than throwing when it is absent.
+							GKInstance phosphoCompartmentInst = null;
+							if (ewasInst.getSchemClass().isValidAttribute(compartment)) {
+								phosphoCompartmentInst = (GKInstance) ewasInst.getAttributeValue(compartment);
+							}
+							String phosphoDisplayName = phosphoName
+									+ (phosphoCompartmentInst != null ? " [" + phosphoCompartmentInst.getDisplayName() + "]" : "");
 							infEWASInst.setAttributeValue(_displayName, phosphoDisplayName);
 							// This flag ensures the 'phospho-' is only prepended once.
 							logger.info("Updated EWAS name to reflect phosphorylation. Original: " + originalName + ". Updated: " + phosphoName);
