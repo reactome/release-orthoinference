@@ -63,8 +63,10 @@ public class EWASInferrer {
 						infReferenceGeneProductInst = InstanceUtilities.createNewInferredGKInstance((GKInstance) ewasInst.getAttributeValue(referenceEntity));
 						infReferenceGeneProductInst.addAttributeValue(identifier, homologueId);
 						// Reference DB can differ between homologue mappings, but can be differentiated by the 'homologueSource' found in each mapping.
-						// With PANTHER data, the Protein IDs are exclusively UniProt
-						GKInstance referenceDatabaseInst = homologueSource.equals("ENSP") ? enspDbInst : uniprotDbInst;
+						// A homologue written as a bare ID (no "Prefix:" component) is a UniProt accession, which is the case for all PANTHER-derived
+						// human orthopairs data. Any prefixed form belongs to the target species' own reference database, whatever that database is.
+						boolean hasSourcePrefix = !homologueSource.isEmpty();
+						GKInstance referenceDatabaseInst = hasSourcePrefix ? enspDbInst : uniprotDbInst;
 						infReferenceGeneProductInst.addAttributeValue(referenceDatabase, referenceDatabaseInst);
 
 						// Creates ReferenceDNASequence instance from ReferenceEntity
@@ -72,8 +74,8 @@ public class EWASInferrer {
 						infReferenceGeneProductInst.addAttributeValue(referenceGene, inferredReferenceDNAInstances);
 
 						infReferenceGeneProductInst.addAttributeValue(species, speciesInst);
-						String referenceGeneProductSource = homologueSource.equals("ENSP") ? "ENSEMBL:" : "UniProt:";
-						infReferenceGeneProductInst.setAttributeValue(_displayName, referenceGeneProductSource + homologueId);
+						String referenceGeneProductSource = hasSourcePrefix ? homologueSource.toUpperCase() : "UniProt";
+						infReferenceGeneProductInst.setAttributeValue(_displayName, referenceGeneProductSource + ":" + homologueId);
 
 						// GeneName value comes from UniProt's identifier mapping service.
 						if (geneNameMappings.containsKey(homologueId)) {
@@ -269,7 +271,7 @@ public class EWASInferrer {
 			referenceDNAInst.addAttributeValue(identifier, ensgId);
 			referenceDNAInst.addAttributeValue(referenceDatabase, ensgDbInst);
 			referenceDNAInst.addAttributeValue(species, speciesInst);
-			referenceDNAInst.setAttributeValue(_displayName, "ENSEMBL:" + ensgId);
+			referenceDNAInst.setAttributeValue(_displayName, ensgDbInst.getDisplayName() + ":" + ensgId);
 			referenceDNAInst = InstanceUtilities.checkForIdenticalInstances(referenceDNAInst, null);
 			referenceDNAInstances.add(referenceDNAInst);
 			if (altRefDbExists)
@@ -368,6 +370,42 @@ public class EWASInferrer {
 
 		ensgDbInst = ensemblDbInst;
 		enspDbInst = ensemblDbInst;
+	}
+
+	/**
+	 * Creates (or reuses) the ReferenceDatabase instances for a species whose own reference database is
+	 * described by a 'refdb' block in the species config, rather than by a central EnsEMBL division.
+	 * @param speciesCode -- 4-letter species code, used to name the EnsEMBL Plants databases.
+	 * @param refDbJSON -- the species' 'refdb' block.
+	 */
+	public static void createSpeciesReferenceDatabases(String speciesCode, JSONObject refDbJSON) throws Exception
+	{
+		enspDbInst = createSpeciesRefDb(speciesCode, refDbJSON, "access", "_PROTEIN");
+		ensgDbInst = createSpeciesRefDb(speciesCode, refDbJSON, "ensg_access", "_GENE");
+	}
+
+	// Builds a ReferenceDatabase from a species' 'refdb' block. Unlike the historical plant implementation,
+	// an existing identical instance is reused rather than a duplicate being stored on every run.
+	private static GKInstance createSpeciesRefDb(String speciesCode, JSONObject refDbJSON, String accessKey, String ensemblSuffix) throws Exception
+	{
+		String dbName = ((JSONArray) refDbJSON.get("dbname")).get(0).toString().toUpperCase();
+		GKInstance refDbInst = new GKInstance(dba.getSchema().getClassByName(ReferenceDatabase));
+		refDbInst.setDbAdaptor(dba);
+		refDbInst.addAttributeValue(created, instanceEditInst);
+		refDbInst.addAttributeValue(name, dbName);
+		if (dbName.equals("ENSEMBL")) {
+			refDbInst.addAttributeValue(name, "ENSEMBL_" + speciesCode.toUpperCase() + ensemblSuffix);
+		}
+		Object urlValue = refDbJSON.get("url");
+		if (urlValue != null) {
+			refDbInst.addAttributeValue(url, urlValue);
+		}
+		Object accessUrlValue = refDbJSON.get(accessKey);
+		if (accessUrlValue != null) {
+			refDbInst.addAttributeValue(accessUrl, accessUrlValue);
+		}
+		refDbInst.setAttributeValue(_displayName, dbName);
+		return InstanceUtilities.checkForIdenticalInstances(refDbInst, null);
 	}
 
 	// Create instance pertaining to any alternative reference DB for the species

@@ -117,7 +117,6 @@ public class EventsInferrer
 		logger.info("Beginning orthoinference of " + speciesName);
 
 		JSONObject refDb = (JSONObject) speciesObject.get("refdb");
-		String ensemblDatabaseType = (String) refDb.get("use_gk_central_ensembl_ref_db");
 
 		// Creates two files that a) list reactions that are eligible for inference and b) those that are successfully inferred
 		String eligibleFilename = "eligible_" + species + "_" + inferenceThreshold + ".txt";
@@ -140,7 +139,7 @@ public class EventsInferrer
 		}
 		EWASInferrer.readENSGMappingFile(species, pathToOrthopairs);
 		EWASInferrer.fetchAndSetUniprotDbInstance();
-		EWASInferrer.fetchAndSetEnsemblDbInstance(ensemblDatabaseType, pathToRefDbConfig);
+		setReferenceDatabases(species, speciesName, refDb, pathToRefDbConfig);
 
 		JSONObject altRefDbJSON = (JSONObject) speciesObject.get("alt_refdb");
 		if (altRefDbJSON != null)
@@ -347,6 +346,33 @@ public class EventsInferrer
 		EWASInferrer.setAdaptor(dbAdaptor);
 		PathwaysInferrer.setAdaptor(dbAdaptor);
 
+	}
+
+	/**
+	 * Sets the ReferenceDatabase instances that the target species' gene and protein identifiers are
+	 * attributed to. Two config styles are supported, distinguished by which key the species' 'refdb'
+	 * block carries:
+	 *   - 'use_gk_central_ensembl_ref_db' names a central EnsEMBL division (main/fungi/protist) that is
+	 *     defined in refdb.json. This is the historical human behaviour.
+	 *   - 'dbname' describes the species' own reference database (eg: PeanutBase_Ad, Phytozome_Cs,
+	 *     Ensembl Plants). PlantReactome species are configured this way, because their orthology data
+	 *     comes from a variety of model organism databases rather than a single EnsEMBL division.
+	 */
+	private static void setReferenceDatabases(String species, String speciesName, JSONObject refDb, String pathToRefDbConfig) throws Exception
+	{
+		if (refDb == null) {
+			logger.fatal("Species '" + speciesName + "' has no 'refdb' block in the species config file");
+			System.exit(1);
+		}
+		if (refDb.containsKey("use_gk_central_ensembl_ref_db")) {
+			EWASInferrer.fetchAndSetEnsemblDbInstance((String) refDb.get("use_gk_central_ensembl_ref_db"), pathToRefDbConfig);
+		} else if (refDb.containsKey("dbname")) {
+			logger.info("Using species-specific reference databases for " + speciesName);
+			EWASInferrer.createSpeciesReferenceDatabases(species, refDb);
+		} else {
+			logger.fatal("Species '" + speciesName + "' has a 'refdb' block with neither 'use_gk_central_ensembl_ref_db' nor 'dbname'");
+			System.exit(1);
+		}
 	}
 
 	private static void readAndSetHomologueMappingFile(String species, String fromSpecies, String pathToOrthopairs) throws IOException {
