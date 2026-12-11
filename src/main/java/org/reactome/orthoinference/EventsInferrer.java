@@ -131,12 +131,13 @@ public class EventsInferrer
 		setInstanceEdits(personId);
 		try {
 			readAndSetHomologueMappingFile(species, refSpeciesCode, pathToOrthopairs);
-			readAndSetGeneNameMappingFile(species, pathToOrthopairs);
 		} catch (Exception e) {
-			logger.fatal("Unable to locate " + speciesName +" mapping file: " + refSpeciesCode + "_" + species + "_mapping.tsv. Orthology prediction not possible.");
+			logger.fatal("Unable to locate homologue mapping file: " + refSpeciesCode + "_" + species + "_mapping.tsv. Orthology prediction not possible.");
 			e.printStackTrace();
 			System.exit(1);
 		}
+		// The gene name mapping file is optional; see readAndSetGeneNameMappingFile.
+		readAndSetGeneNameMappingFile(species, pathToOrthopairs);
 		EWASInferrer.readENSGMappingFile(species, pathToOrthopairs);
 		EWASInferrer.fetchAndSetUniprotDbInstance();
 		setReferenceDatabases(species, speciesName, refDb, pathToRefDbConfig);
@@ -256,14 +257,21 @@ public class EventsInferrer
 
 	/**
 	 * Create mapping of UniProt accessions to species-specific gene names, and then set this mapping for use in EWASInferrer.
+	 * The gene name mapping file is produced by the orthopairs step for Reactome's model organisms, but is not
+	 * available for every projection target -- PlantReactome species have no equivalent. Its absence is therefore
+	 * not fatal: inferred entities simply carry their identifier rather than a gene name.
 	 * @param species String - 4-letter shortened version of species name (eg: Homo sapiens --> hsap).
 	 * @param pathToOrthopairs String - Path to directory containing orthopairs files.
-	 * @throws IOException - Thrown if file is not found.
+	 * @throws IOException - Thrown if the file exists but cannot be read.
 	 */
 	private static void readAndSetGeneNameMappingFile(String species, String pathToOrthopairs) throws IOException {
-		Map<String, String> geneNameMappings = readGeneNameMappingFile(species, pathToOrthopairs);
-
-		EWASInferrer.setGeneNameMappingFile(geneNameMappings);
+		Path geneNameMappingFilePath = Paths.get(pathToOrthopairs, species + "_gene_name_mapping.tsv");
+		if (!Files.exists(geneNameMappingFilePath)) {
+			logger.warn("No gene name mapping file found at " + geneNameMappingFilePath
+					+ " -- inferred entities will carry their identifier rather than a gene name");
+			return;
+		}
+		EWASInferrer.setGeneNameMappingFile(readGeneNameMappingFile(species, pathToOrthopairs));
 	}
 
 	/**
