@@ -151,6 +151,8 @@ public class EventsInferrer
 			EWASInferrer.setAltRefDbToFalse();
 		}
 		createAndSetSpeciesInstance(speciesName);
+		// A species may override the configured homology source; see applySpeciesHomologySource.
+		applySpeciesHomologySource(speciesObject);
 		setSummationInstance();
 		setEvidenceTypeInstance();
 		OrthologousEntityGenerator.setComplexSummationInstance();
@@ -427,6 +429,29 @@ public class EventsInferrer
 		EWASInferrer.setSpeciesInstance(speciesInst);
 		InstanceUtilities.setSpeciesInstance(speciesInst);
 	}
+	/**
+	 * Overrides the configured homology source with a species-specific one, when the species' entry in the
+	 * species config carries a 'homologySource' block. PlantReactome orthology comes from Ensembl Compara
+	 * for some species and InParanoid for others, so a single global value cannot be accurate for all of
+	 * them. Absent or blank fields fall back to the configured values, so human Reactome is unaffected.
+	 */
+	private static void applySpeciesHomologySource(JSONObject speciesObject)
+	{
+		JSONObject homologySource = (JSONObject) speciesObject.get("homologySource");
+		if (homologySource == null) {
+			return;
+		}
+		Object name = homologySource.get("name");
+		if (name != null && !name.toString().trim().isEmpty()) {
+			homologySourceName = name.toString().trim();
+		}
+		Object url = homologySource.get("url");
+		if (url != null && !url.toString().trim().isEmpty()) {
+			homologySourceUrl = url.toString().trim();
+		}
+		logger.info("Using species-specific homology source: " + homologySourceName + " (" + homologySourceUrl + ")");
+	}
+
 	// Create and set static Summation instance
 	private static void setSummationInstance() throws Exception
 	{
