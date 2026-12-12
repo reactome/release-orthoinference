@@ -11,6 +11,9 @@ orthoinference*.out
 # Ignore Orthopair files used as input for inference mapping
 src/main/resources/orthopairs/*
 
+# Ignore Plant Reactome config after it has DB credentials
+src/main/resources/config-plant.properties
+
 # Ignore IntelliJ files
 .idea/
 orthoinference.iml
