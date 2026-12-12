@@ -7,6 +7,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.gk.model.ClassAttributeFollowingInstruction;
 import org.gk.model.GKInstance;
 import org.gk.model.InstanceUtilities;
@@ -14,6 +16,7 @@ import static org.gk.model.ReactomeJavaConstants.*;
 
 public class ProteinCountUtility {
 	
+	private static final Logger logger = LogManager.getLogger();
 	private static Map<String, String[]> homologueMappings = new HashMap<>();
 	
 	/** This function is meant to emulate the count_distinct_proteins function found in infer_events.pl.
@@ -64,6 +67,12 @@ public class ProteinCountUtility {
 			if (entityInst.getSchemClass().isa(ReferenceGeneProduct))
 			{
 				int count = 0;
+				// A ReferenceGeneProduct is not guaranteed to carry an identifier. Skip such entities rather
+				// than throwing, and do not count them towards the total.
+				if (entityInst.getAttributeValue(identifier) == null) {
+					logger.warn(entityInst + " does not have an identifier. Skip.");
+					continue;
+				}
 				String identifierName = entityInst.getAttributeValue(identifier).toString();
 				if (homologueMappings.get(identifierName) != null)
 				{
@@ -177,6 +186,10 @@ public class ProteinCountUtility {
 						} else if (physicalEntityInst.getSchemClass().isa(ReferenceGeneProduct)) 
 						{
 							flag = 1;
+							if (physicalEntityInst.getAttributeValue(identifier) == null) {
+								logger.warn(physicalEntityInst + " does not have an identifier. Skip.");
+								continue;
+							}
 							String identifierName = physicalEntityInst.getAttributeValue(identifier).toString();
 							int count = 0;
 							if (homologueMappings.get(identifierName) != null)
@@ -282,6 +295,10 @@ public class ProteinCountUtility {
 				} else if (physicalEntityInst.getSchemClass().isa(ReferenceGeneProduct))
 				{
 					candidateTotal = 1;
+					if (physicalEntityInst.getAttributeValue(identifier) == null) {
+						logger.warn(physicalEntityInst + " does not have an identifier. Skip.");
+						continue;
+					}
 					String identifierName = physicalEntityInst.getAttributeValue(identifier).toString();
 					int count = 0;
 					if (homologueMappings.get(identifierName) != null)

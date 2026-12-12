@@ -45,7 +45,17 @@ public class EWASInferrer {
 	public static List<GKInstance> inferEWAS(GKInstance ewasInst) throws InvalidAttributeException, Exception
 	{
 		List<GKInstance> infEWASInstances = new ArrayList<>();
-		String referenceEntityId = ((GKInstance) ewasInst.getAttributeValue(referenceEntity)).getAttributeValue(identifier).toString();
+		// The reference entity is not guaranteed to carry an identifier. Without one there is nothing to look
+		// up in the homologue mappings, so treat the EWAS as un-inferable rather than throwing. An empty
+		// result is already handled by the caller, which returns a mock instance or null as appropriate.
+		Object referenceEntityValue = ewasInst.getAttributeValue(referenceEntity);
+		GKInstance referenceEntityInst = referenceEntityValue == null ? null : (GKInstance) referenceEntityValue;
+		Object referenceEntityIdentifier = referenceEntityInst == null ? null : referenceEntityInst.getAttributeValue(identifier);
+		if (referenceEntityIdentifier == null) {
+			logger.warn("No reference entity identifier for " + ewasInst + " -- skipping EWAS inference");
+			return infEWASInstances;
+		}
+		String referenceEntityId = referenceEntityIdentifier.toString();
 		if (homologueMappings.get(referenceEntityId) != null)
 		{
 			// Iterate through the array of homologue mappings, attempting to infer EWAS instances for each.
