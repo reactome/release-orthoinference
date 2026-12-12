@@ -32,6 +32,10 @@
       "abbreviation": "ACO"
    },
    "adur" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "http:\/\/peanutbase.org\/feature\/Arachis\/duranensis\/gene\/###ID###",
          "dbname" : [
@@ -77,6 +81,10 @@
       "abbreviation": "ALY"
    },
    "aipa" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "http:\/\/peanutbase.org\/feature\/Arachis\/ipaensis\/gene\/###ID###",
          "dbname" : [
@@ -321,6 +329,10 @@
       "abbreviation": "CAN"
    },
    "cari" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "https:\/\/phytozome.jgi.doe.gov\/pz\/portal.html#!results?search=0&crown=1&star=1&method=5236&searchText=###ID###",
          "dbname" : [
@@ -478,6 +490,10 @@
       "abbreviation": "CCR"
    },
    "clan" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "http:\/\/cucurbitgenomics.org\/feature\/gene\/###ID###",
          "dbname" : [
@@ -539,6 +555,10 @@
       "abbreviation": "CSC"
    },
    "coli" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "https:\/\/www.uniprot.org\/uniprot\/###ID###",
          "dbname" : [
@@ -584,6 +604,10 @@
       "abbreviation": "CRE"
    },
    "crub" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "https:\/\/phytozome.jgi.doe.gov\/pz\/portal.html#!results?search=0&crown=1&star=1&method=3123&searchText=###ID###",
          "dbname" : [
@@ -613,6 +637,10 @@
       "abbreviation": "CSA"
    },
    "csin" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "http:\/\/phytozome.jgi.doe.gov\/pz\/portal.html#!results?search=0&crown=1&star=1&method=2312&searchText=###ID###",
          "dbname" : [
@@ -626,6 +654,10 @@
       "abbreviation": "CSI"
    },
    "csti" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "http:\/\/genome.ccbr.utoronto.ca\/cgi-bin\/hgTracks?hgsid=228053&clade=plant&org=C.+sativa&db=canSat3&position=###ID###",
          "dbname" : [
@@ -767,6 +799,10 @@
       "abbreviation": "FCR"
    },
    "fves" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "http:\/\/phytozome.jgi.doe.gov\/pz\/portal.html#!results?search=0&crown=1&star=1&method=3309&searchText=###ID###",
          "dbname" : [
@@ -876,6 +912,10 @@
       "abbreviation": "HAN"
    },
    "hlup" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "\/pages\/content\/release-summary\/",
          "dbname" : [
@@ -889,6 +929,10 @@
       "abbreviation": "HLP"
    },
    "hluh" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "\/pages\/content\/release-summary\/",
          "dbname" : [
@@ -934,6 +978,10 @@
       "abbreviation": "ITR"
    },
    "jcur" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "http:\/\/www.kazusa.or.jp\/jatropha_3.0\/cgi-bin\/orfinfo.cgi?db=jatropha&id=###ID###",
          "dbname" : [
@@ -1104,6 +1152,10 @@
       "abbreviation": "MES"
    },
    "mgut" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "http:\/\/phytozome.jgi.doe.gov\/pz\/portal.html#!results?search=0&crown=1&star=1&method=3464&searchText=###ID###",
          "dbname" : [
@@ -1181,6 +1233,10 @@
       "abbreviation": "NCO"
    },
    "nnuc" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "https:\/\/bioinformatics.psb.ugent.be\/plaza\/versions\/plaza_v4_dicots\/genes\/view\/###ID###",
          "dbname" : [
@@ -1194,6 +1250,10 @@
       "abbreviation": "NNU"
    },
    "oaus" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "\/pages\/content\/release-summary\/",
          "dbname" : [
@@ -1303,6 +1363,10 @@
       "abbreviation": "OGU"
    },
    "ogra" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "\/pages\/content\/release-summary\/",
          "dbname" : [
@@ -1316,6 +1380,10 @@
       "abbreviation": "OGR"
    },
    "okas" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "\/pages\/content\/release-summary\/",
          "dbname" : [
@@ -1377,6 +1445,10 @@
       "abbreviation": "OME"
    },
    "omin" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "\/pages\/content\/release-summary\/",
          "dbname" : [
@@ -1406,6 +1478,10 @@
       "abbreviation": "ONI"
    },
    "ooff" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "\/pages\/content\/release-summary\/",
          "dbname" : [
@@ -1483,6 +1559,10 @@
       "abbreviation": "OSA"
    },
    "pabi" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "http:\/\/congenie.org\/gene?id=###ID###",
          "dbname" : [
@@ -1512,6 +1592,10 @@
       "abbreviation": "PAV"
    },
    "pdac" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "\/pages\/content\/release-summary\/",
          "dbname" : [
@@ -1525,6 +1609,10 @@
       "abbreviation": "PDA"
    },
    "pedu" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "https:\/\/bioinformatics.psb.ugent.be\/plaza\/versions\/plaza_v4_monocots\/genes\/view\/###ID###",
          "dbname" : [
@@ -1634,6 +1722,10 @@
       "abbreviation": "PSO"
    },
    "ptae" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "\/pages\/content\/release-summary\/",
          "dbname" : [
@@ -1791,6 +1883,10 @@
       "abbreviation": "SIN"
    },
    "shis" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "https://salviagdb.org/jbrowse/?data=data/jaiswal_chia&loc=###ID###",
          "dbname" : [
@@ -1852,6 +1948,10 @@
       "abbreviation": "SMO"
    },
    "spcc" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "http:\/\/cyano.genome.jp\/cgi-bin\/cyorf_view.cgi?ORG=syn&ACCESSION=###ID###",
          "dbname" : [
@@ -2137,6 +2237,10 @@
       "abbreviation": "VVN"
    },
    "zjap" : {
+      "homologySource" : {
+         "name" : "InParanoid",
+         "url" : "https://inparanoidb.sbc.su.se/about/"
+      },
       "refdb" : {
          "access" : "http:\/\/zoysia.kazusa.or.jp\/cgi-bin\/info.cgi?id=###ID###",
          "dbname" : [
