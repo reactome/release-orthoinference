@@ -13,4 +13,4 @@ src/main/resources/orthopairs/*
 
 # Ignore IntelliJ files
 .idea/
-orthoinference.iml
+orthoinference.imlorthopairs/
