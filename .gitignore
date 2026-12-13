@@ -17,3 +17,4 @@ src/main/resources/config-plant.properties
 # Ignore IntelliJ files
 .idea/
 orthoinference.iml
+orthopairs/
