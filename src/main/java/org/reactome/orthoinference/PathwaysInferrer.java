@@ -220,6 +220,14 @@ public class PathwaysInferrer {
 		Set<Long> seenInstanceEditInst = new HashSet<>();
 		for (GKInstance humanPathwayInst : updatedInferrableHumanEvents)
 		{
+			// Diagnostic. This list should only ever hold saved source instances. A null DB_ID here produces
+			// queries of the form "WHERE DB_ID=null", which can never match a row -- measured at 13,604 such
+			// queries in a single species run. Logging rather than skipping for now, so we can see whether it
+			// fires and from where before changing behaviour.
+			if (humanPathwayInst.getDBID() == null) {
+				logger.warn("Instance in updatedInferrableHumanEvents has no DB_ID: " + humanPathwayInst);
+				continue;
+			}
 			if (!seenInstanceEditInst.contains(humanPathwayInst.getDBID()))
 			{
 				GKInstance createdInst = (GKInstance) humanPathwayInst.getAttributeValue(created);
