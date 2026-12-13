@@ -96,13 +96,10 @@ public class ReactionInferrer {
 
 							if (infReactionInst.getSchemClass().isValidAttribute(inferredFrom))
 							{
-								infReactionInst = InstanceUtilities.addAttributeValueIfNecessary(infReactionInst, reactionInst, inferredFrom);
-								dba.updateInstanceAttribute(infReactionInst, inferredFrom);
+								InstanceUtilities.appendMultiValueReference(infReactionInst, reactionInst, inferredFrom);
 							}
-							infReactionInst = InstanceUtilities.addAttributeValueIfNecessary(infReactionInst, reactionInst, orthologousEvent);
-							dba.updateInstanceAttribute(infReactionInst, orthologousEvent);
-							reactionInst.addAttributeValue(orthologousEvent, infReactionInst);
-							dba.updateInstanceAttribute(reactionInst, orthologousEvent);
+							InstanceUtilities.appendMultiValueReference(infReactionInst, reactionInst, orthologousEvent);
+							InstanceUtilities.appendMultiValueReference(reactionInst, infReactionInst, orthologousEvent);
 							
 							inferredEvent.put(reactionInst, infReactionInst);
 							
@@ -113,8 +110,7 @@ public class ReactionInferrer {
 								for (GKInstance infRegulation : inferredRegulations)
 								{
 									infRegulation = InstanceUtilities.checkForIdenticalInstances(infRegulation, null);
-									infReactionInst.addAttributeValue("regulatedBy", infRegulation);
-									dba.updateInstanceAttribute(infReactionInst, "regulatedBy");
+									InstanceUtilities.appendMultiValueReference(infReactionInst, infRegulation, "regulatedBy");
 								}
 							}
 							// After successfully adding a new inferred instance to the DB, it is recorded in the 'inferred reactions' file

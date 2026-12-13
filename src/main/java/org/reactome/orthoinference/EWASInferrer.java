@@ -233,10 +233,8 @@ public class EWASInferrer {
 						ewasIdenticals.put(cacheKey, infEWASInst);
 					}
 
-					infEWASInst = InstanceUtilities.addAttributeValueIfNecessary(infEWASInst, ewasInst, inferredFrom);
-					dba.updateInstanceAttribute(infEWASInst, inferredFrom);
-					ewasInst = InstanceUtilities.addAttributeValueIfNecessary(ewasInst, infEWASInst, inferredTo);
-					dba.updateInstanceAttribute(ewasInst, inferredTo);
+					InstanceUtilities.appendMultiValueReference(infEWASInst, ewasInst, inferredFrom);
+					InstanceUtilities.appendMultiValueReference(ewasInst, infEWASInst, inferredTo);
 					logger.info("Successfully inferred EWAS instance for " + homologue + " homologue");
 					infEWASInstances.add(infEWASInst);
 				} else {

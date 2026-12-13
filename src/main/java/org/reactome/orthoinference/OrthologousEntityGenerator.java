@@ -158,10 +158,8 @@ public class OrthologousEntityGenerator {
 					infDefinedSetInst = InstanceUtilities.checkForIdenticalInstances(infDefinedSetInst, ewasInst);
 					definedSetIdenticals.put(cacheKey, infDefinedSetInst);
 				}
-				infDefinedSetInst = InstanceUtilities.addAttributeValueIfNecessary(infDefinedSetInst, ewasInst, inferredFrom);
-				dba.updateInstanceAttribute(infDefinedSetInst, inferredFrom);
-				ewasInst = InstanceUtilities.addAttributeValueIfNecessary(ewasInst, infDefinedSetInst, inferredTo);
-				dba.updateInstanceAttribute(ewasInst, inferredTo);
+				InstanceUtilities.appendMultiValueReference(infDefinedSetInst, ewasInst, inferredFrom);
+				InstanceUtilities.appendMultiValueReference(ewasInst, infDefinedSetInst, inferredTo);
 				homolEWASIdenticals.put(ewasInst, infDefinedSetInst);
 				logger.info("Successfully converted to DefinedSet");
 			} else if (infEWASInstances.size() == 1)
@@ -248,10 +246,8 @@ public class OrthologousEntityGenerator {
 				complexIdenticals.put(cacheKey, infComplexInst);
 			}
 
-			infComplexInst = InstanceUtilities.addAttributeValueIfNecessary(infComplexInst, complexInst, inferredFrom);
-			dba.updateInstanceAttribute(infComplexInst, inferredFrom);
-			complexInst = InstanceUtilities.addAttributeValueIfNecessary(complexInst, infComplexInst, inferredTo);
-			dba.updateInstanceAttribute(complexInst, inferredTo);
+			InstanceUtilities.appendMultiValueReference(infComplexInst, complexInst, inferredFrom);
+			InstanceUtilities.appendMultiValueReference(complexInst, infComplexInst, inferredTo);
 			
 			if (override)
 			{
@@ -409,10 +405,8 @@ public class OrthologousEntityGenerator {
 			}
 			if (infEntitySetInst.getSchemClass().isValidAttribute(species) && entitySetInst.getAttributeValue(species) != null)
 			{
-				infEntitySetInst = InstanceUtilities.addAttributeValueIfNecessary(infEntitySetInst, entitySetInst, inferredFrom);
-				dba.updateInstanceAttribute(infEntitySetInst, inferredFrom);
-				entitySetInst = InstanceUtilities.addAttributeValueIfNecessary(entitySetInst, infEntitySetInst, inferredTo);
-				dba.updateInstanceAttribute(entitySetInst, inferredTo);
+				InstanceUtilities.appendMultiValueReference(infEntitySetInst, entitySetInst, inferredFrom);
+				InstanceUtilities.appendMultiValueReference(entitySetInst, infEntitySetInst, inferredTo);
 			}
 			if (override)
 			{

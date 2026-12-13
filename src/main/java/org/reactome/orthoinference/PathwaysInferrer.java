@@ -120,8 +120,9 @@ public class PathwaysInferrer {
 
 		// This was replaced with addAttributeValueIfNecessary due to a bug where a Pathway instance's 'OrthologousEvent' attribute was being replaced,
 		// instead of being added to the existing array when  the script was executed from a jar (rather than from Eclipse) (Justin Cook 2018)
-		sourcePathwayReferralInst = InstanceUtilities.addAttributeValueIfNecessary(sourcePathwayReferralInst, infPathwayInst, orthologousEvent);
-		dba.updateInstanceAttribute(sourcePathwayReferralInst, orthologousEvent);
+		// appendMultiValueReference preserves that append semantics while writing a single link row instead of
+		// deleting and reinserting the whole attribute.
+		InstanceUtilities.appendMultiValueReference(sourcePathwayReferralInst, infPathwayInst, orthologousEvent);
 
 		//TODO: At this point, sourcePathwayReferralInst is always a Pathway. Perhaps move to its own data structure? Holdout from Perl...
 		updatedInferrableHumanEvents.add(sourcePathwayReferralInst);
