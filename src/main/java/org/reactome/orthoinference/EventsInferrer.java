@@ -11,6 +11,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.*;
 import java.util.zip.GZIPInputStream;
 
@@ -21,6 +23,8 @@ import org.gk.model.GKInstance;
 import static org.gk.model.ReactomeJavaConstants.*;
 
 import org.gk.persistence.MySQLAdaptor;
+import org.gk.schema.GKSchemaAttribute;
+import org.gk.schema.GKSchemaClass;
 import org.gk.schema.InvalidAttributeException;
 import org.gk.schema.SchemaClass;
 import org.json.simple.JSONArray;
@@ -181,6 +185,9 @@ public class EventsInferrer
 		Collections.sort(dbids);
 
 		logger.info(sourceSpeciesInst.iterator().next().getDisplayName() + " ReactionlikeEvent instances: " + dbids.size());
+		// Preload the source reactions already inferred for this species so the per-reaction
+		// orthologousEvent scan can be skipped for everything else (see buildPreviouslyInferredSourceDbIds).
+		Set<Long> previouslyInferredSourceDbIds = buildPreviouslyInferredSourceDbIds();
 		for (Long dbid : dbids)
 		{
 			GKInstance reactionInst = reactionMap.get(dbid);
@@ -188,7 +195,13 @@ public class EventsInferrer
 			// Check if the current Reaction already exists for this species, that it is a valid instance (passes some filters), and that it doesn't have a Disease attribute.
 			// Adds to manualHumanEvents array if it passes conditions. This code block allows you to re-run the code without re-inferring instances.
 			List<GKInstance> previouslyInferredInstances = new ArrayList<GKInstance>();
-			previouslyInferredInstances.addAll(checkIfPreviouslyInferred(reactionInst, orthologousEvent, previouslyInferredInstances));
+			// Fast path: the orthologousEvent scan is the quadratic read (it loads the whole list and
+			// reads species + isChimeric off every element). The preloaded set holds exactly the source
+			// reactions that scan could match, so skip it for everything else. A null set means the
+			// preload failed; fall back to scanning every reaction.
+			if (previouslyInferredSourceDbIds == null || previouslyInferredSourceDbIds.contains(reactionInst.getDBID())) {
+				previouslyInferredInstances.addAll(checkIfPreviouslyInferred(reactionInst, orthologousEvent, previouslyInferredInstances));
+			}
 			previouslyInferredInstances.addAll(checkIfPreviouslyInferred(reactionInst, inferredFrom, previouslyInferredInstances));
 			if (previouslyInferredInstances.size() > 0)
 			{
@@ -323,12 +336,84 @@ public class EventsInferrer
 		for (GKInstance attributeInst : (Collection<GKInstance>) reactionInst.getAttributeValuesList(attribute))
 		{
 			GKInstance reactionSpeciesInst = (GKInstance) attributeInst.getAttributeValue(species);
-			if (reactionSpeciesInst.getDBID() == speciesInst.getDBID() && attributeInst.getAttributeValue(isChimeric) == null)
+			// .equals(), not ==: these are boxed Longs, and == only held by object-cache accident.
+			if (speciesInst.getDBID().equals(reactionSpeciesInst.getDBID()) && attributeInst.getAttributeValue(isChimeric) == null)
 			{
 				previouslyInferredInstances.add(attributeInst);
 			}
 		}
 		return previouslyInferredInstances;
+	}
+
+	// Derives the physical table that stores an attribute for instances of the given class, using the same
+	// convention the adaptor uses: <OriginClass>_2_<attributeName>, where the origin is the class that
+	// defines the attribute. getAttributes() includes inherited attributes, so an attribute defined on an
+	// ancestor resolves to that ancestor's table -- eg: both species and orthologousEvent are defined on
+	// Event, so they live in Event_2_species / Event_2_orthologousEvent and ReactionlikeEvent has no such
+	// column of its own. Returns null if the attribute or its table cannot be determined.
+	private static String getLinkTableForAttribute(String className, String attributeName)
+	{
+		try
+		{
+			GKSchemaClass cls = (GKSchemaClass) dbAdaptor.getSchema().getClassByName(className);
+			Collection<GKSchemaAttribute> attributes = cls.getAttributes();
+			for (GKSchemaAttribute attr : attributes)
+			{
+				if (attr.getName().equals(attributeName))
+				{
+					return attr.getOrigin().getName() + "_2_" + attributeName;
+				}
+			}
+			logger.warn("Could not find attribute '" + attributeName + "' on class " + className);
+		}
+		catch (Exception e)
+		{
+			logger.warn("Exception looking up link table for " + className + "." + attributeName, e);
+		}
+		return null;
+	}
+
+	// Preloads the set of source (reference-species) ReactionlikeEvent DB IDs that already have a
+	// non-chimeric inferred counterpart for the target species via orthologousEvent. This is the same
+	// predicate checkIfPreviouslyInferred applies per element; resolving it once as a join removes the
+	// O(species^2) per-element species/isChimeric reads from the reaction loop. Returns null if the
+	// preload fails, in which case the caller falls back to scanning every reaction.
+	private static Set<Long> buildPreviouslyInferredSourceDbIds()
+	{
+		String orthoLinkTable = getLinkTableForAttribute(ReactionlikeEvent, orthologousEvent);
+		String speciesLinkTable = getLinkTableForAttribute(ReactionlikeEvent, species);
+		if (orthoLinkTable == null || speciesLinkTable == null)
+		{
+			logger.warn("Could not determine the orthologousEvent/species link tables -- falling back to per-reaction previously-inferred checks");
+			return null;
+		}
+		Set<Long> dbIds = new HashSet<>();
+		// species is NOT a column on ReactionlikeEvent: it is defined on the Event ancestor and stored in its
+		// own link table, so it has to be joined in via that table rather than read off r. isChimeric, by
+		// contrast, is a plain column on ReactionlikeEvent. Joining ReactionlikeEvent also matches GK's own
+		// semantics for the class, since that table holds a row for every Reaction and BlackBoxEvent.
+		String sql = "SELECT DISTINCT oe.DB_ID FROM " + orthoLinkTable + " oe"
+				+ " JOIN " + ReactionlikeEvent + " r ON r.DB_ID = oe." + orthologousEvent
+				+ " JOIN " + speciesLinkTable + " sp ON sp.DB_ID = r.DB_ID"
+				+ " WHERE sp." + species + " = ? AND r." + isChimeric + " IS NULL";
+		try (PreparedStatement stmt = dbAdaptor.getConnection().prepareStatement(sql))
+		{
+			stmt.setLong(1, speciesInst.getDBID());
+			try (ResultSet rs = stmt.executeQuery())
+			{
+				while (rs.next())
+				{
+					dbIds.add(rs.getLong(1));
+				}
+			}
+		}
+		catch (Exception e)
+		{
+			logger.warn("Failed to preload previously-inferred source reactions -- falling back to per-reaction checks. SQL: " + sql, e);
+			return null;
+		}
+		logger.info("Preloaded " + dbIds.size() + " previously-inferred source reactions for " + speciesInst.getDisplayName());
+		return dbIds;
 	}
 
 	private static void outputReport(String species) throws IOException
