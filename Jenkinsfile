@@ -65,7 +65,8 @@ pipeline{
 				}
 			}
 		}
-		// This stage sorts the order of the species in the output report file and then symlinks it to the website_files_update directory.
+		// This stage sorts the order of the species in the output report file, symlinks it to the website_files_update directory,
+		// and publishes it to the release's stats folder on the download site.
 		stage('Post: Sort output report & create symlink'){
 			steps{
 				script{
@@ -78,6 +79,9 @@ pipeline{
 						// This allows the generically named file to be committed to git so that we can track it over releases.
 						sh "ln -f ${inferenceReportFilename} report_ortho_inference.txt"
 					}
+					// Published beside the release's statistics on the download site, where the
+					// website's inferred-events page reads each species' eligible and inferred counts.
+					sh "aws s3 cp --no-progress ${inferenceReportFilename} s3://download.reactome.org/${releaseVersion}/stats/report_ortho_inference.txt"
 				}
 			}
 		}
